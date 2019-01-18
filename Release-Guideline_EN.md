@@ -60,22 +60,18 @@ In implementing the release, items to consider are described below.
 ## 3.1. Release time schedule
 The time schedule is not only for organizing and grasping the release work flow.
 
-Prior confirmation of the oversight of implementation details, formulation of a release time schedule of cooperating other services as mentioned in the previous section 1.4, and judgment standards for grasping the service impact range (period) in work I will.
+It also roles as prior confirmation of the oversight of implementation details; formulation of release time schedule of cooperating other services as mentioned in the previous section 1.4; and judgment standards for grasping the service impact range (period) .
 
 So let's create it not only for large-scale projects but also for small-scale releases.
 
 Some other points to consider are listed below.
-
-In consideration of online, job, other system cooperation etc, assemble release schedule.
-
-We will organize the influence range by the release sequence of each component such as front, backend, DB etc and examine the schedule with the least risk.
-
-In any procedure in the release, make sure to have the buffer as much as possible in the work required time
-
+* Assemble release schedule in consideration of online, job, other system cooperation etc, .
+* Confirm the influence scope from the release sequence of each component such as front, backend, DB etc, and consider the schedule with the least risk.
+* In any procedure in the release, make sure to have the buffer as much as possible in the work required time. 
 However, if there is a maintenance switchover, the period will be examined based on the time schedule, so do not take more buffers than necessary.
-The release of the application is performed at the timing at which switching back of the linked API and system does not occur reliably.
+* The release of the application should be performed at the timing at which switching back of the linked API and system does not occur.
 
-3.2. Release procedure manual
+## 3.2. Release procedure manual
 Describe release procedures as clearly as possible in component units.
 
 Review procedures dependent on personal development environment or clarify procedures for building required environment settings.
