@@ -11,52 +11,53 @@ In this guideline, we divide guidelines on service releases in mediba into the f
 This guideline aims to make the release work of the system safely and smoothly.
 
 ## 1.2 Scope
-System Applicable mainly to business involved in release business to commercial environment
+Mainly apply for release to commercial (production) environment
 
-1.3. Management of these guidelines
+## 1.3. Management of these guidelines
 The management of this guideline shall be the system development department.
-These guidelines shall be reviewed as appropriate when it is judged that review is necessary.
+These guidelines shall be reviewed as appropriate when it is judged that modification is necessary.
 These guidelines are posted in places where they can be viewed from within the company.
-2. Release structure
-In establishing the release plan, we will describe the system to be decided below.
 
-2.1. Release person
+# 2. Release structure
+In establishing the release plan, we will describe the structure to be decided below.
+
+## 2.1. Release person
 It is important to clarify release personnel in component units .
 Considering the possibility that the main charge member will not be able to participate in the work on the day of the release, it is desirable to have a secondary charge for support and double checking as well.
-2.2. Participants
+
+## 2.2. Participants
 Organize the internal and external stakeholders in the release, decide on the means of communication and share it.
-The main officials to be conscious of are listed below.
-Project manager
-Service organization
-External vendor charge
-KDDI Services
-Opposition system contact
-Other, cooperative CP official etc ...
-2.3. Contact / response flow when problems occur
+The main participants to be conscious of are listed below.
+* Project manager
+* Service organization
+* External vendor charge
+* KDDI Services
+* Opposition system contact
+* Other, cooperative CP official etc ...
+
+## 2.3. Contact / response flow when problems occur
 Clarify the contact method and the escalation destination and the corresponding flow when the problem occurred, and share it among stakeholders.　
-2.4. Release structure in large scale project
-Regarding the release of projects that span multiple services, in addition to the contents up to the previous section, we will give further considerations.
 
-Confirm existence of special regime.
+## 2.4. Release structure in large scale project
+Regarding the release of projects that span multiple services, in addition to the contents up to the previous section, there are further considerations.
 
-In the case of having a clear period and conditions to be released will be arranged.
+### Confirm existence of special team structure.
+* In the case of having, period and team release conditions need to be clarified.
+* If a 24-hour team structure is necessary, clarify responsibilities for each hour.
+* We allocate according to circumstances, such as increasing the number of personnel during the time period when the load is expected to be high.
 
-If you need a 24-hour system, clarify responsibilities for each hour.
+### When regular reporting is necessary, details are to be recognized between stakeholders.
 
-We allocate according to circumstances, such as increasing the number of personnel during the time period when the load is expected to be high.
+* Identify to whom · when · how to report · what to report.
 
-When regular reporting is necessary, details are to be recognized between stakeholders.
+### Clarify the relationships before and after work with other services.
 
-Identify to whom · when · what means · what to report.
+* When having systems or data linkage, create a time chart etc. so that you can visually grasp the relationship.
 
-Clarify the relationships before and after work with other services.
-
-When there is a system or data linkage, create a time chart etc. so that you can visually grasp the relationship.
-
-3. Release flow
+# 3. Release flow
 In implementing the release, items to consider are described below.
 
-3.1. Release time schedule
+## 3.1. Release time schedule
 The time schedule is not only for organizing and grasping the release work flow.
 
 Prior confirmation of the oversight of implementation details, formulation of a release time schedule of cooperating other services as mentioned in the previous section 1.4, and judgment standards for grasping the service impact range (period) in work I will.
