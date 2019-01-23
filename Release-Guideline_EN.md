@@ -72,61 +72,35 @@ However, if there is a maintenance switchover, the period will be examined based
 * The release of the application should be performed at the timing at which switching back of the linked API and system does not occur.
 
 ## 3.2. Release procedure manual
-Describe release procedures as clearly as possible in component units.
+* Describe release procedures as clearly as possible in component units.
+* Review procedures dependent on personal development environment or clarify procedures for building required environment settings.
+* Ensure that environment settings such as personal home directory etc are not included in the description in the procedure manual.
+* The work procedure itself adopts a method with as little risk as possible.
+* If risks occur, share their contents and recovery plans in advance with members and describe them.
+* Regarding not only the type of components, but also procedure documents should be templated and maintained so that they can be used.
+* Team review should be carried out so that work can be performed other than the member who created the procedure manual.
+* When the workers are different for each component, keep in mind the timing of each release operation.
+* When performing a preliminary release of some components, make sure that there is no influence on other components.
+* Consider substitution methods as much as possible in the process of adulthood.
+* Establish a back-off procedure in component units.
+* Be sure to decide whether you want to target all or only a part of the released objects.
+* During the release work, you should confirm to the relevant person whether the service can be released to general users.
+* If switching to maintenance is necessary, also create start and end procedures.
+* During maintenance, establish a method to confirm the operation verification of the service from the inside of the company.
+* For AWS, consider procedures where risks are minimized as much as possible, such as implementing deployment in AZ units.
+* Procedures that can be performed on both the console and the CLI are specified in both.
+* Confirm that the monitoring setting invalidation procedure is included.
+* When there is cooperation with the opposite system, the timing of the first operation should be clarified.
+* In the case of batch cooperation, please also check whether manual cooperation is required for the first time.
+* Confirm whether it is necessary to detach the server (instance) with respect to LB.
+* If necessary, incorporate that procedure.
+* When changing the DB structure and manipulating large amounts of data, clarify the backup and rollback procedures and grasp necessary work time.
+* We recommend that you conduct rehearsals with commercial or nearby data if possible.
+* If explicit creation and deletion of various caches is necessary, specify the procedure.
+* Confirm that the application procedures necessary for communication and API use are completed in cooperating external systems and services, and if possible verify them beforehand.
+* Application - Please grasp the necessary number of days until completion of counterparty 's response and describe the contact point to act as contact point.
 
-Review procedures dependent on personal development environment or clarify procedures for building required environment settings.
-
-Ensure that environment settings such as personal home directory etc are not included in the description in the procedure manual.
-
-The work procedure itself adopts a method with as little risk as possible.
-
-If risks occur, share their contents and recovery plans in advance with members and describe them.
-
-Regarding not only the type of components, but also procedure documents should be templated and maintained so that they can be used.
-
-Team review should be carried out so that work can be performed other than the member who created the procedure manual.
-
-When the workers are different for each component, keep in mind the timing of each release operation.
-
-When performing a preliminary release of some components, make sure that there is no influence on other components.
-
-Consider substitution methods as much as possible in the process of adulthood.
-
-Establish a back-off procedure in component units.
-
-Be sure to decide whether you want to target all or only a part of the released objects.
-
-During the release work, you should confirm to the relevant person whether the service can be released to general users.
-
-If switching to maintenance is necessary, also create start and end procedures.
-
-During maintenance, establish a method to confirm the operation verification of the service from the inside of the company.
-
-For AWS, consider procedures where risks are minimized as much as possible, such as implementing deployment in AZ units.
-
-Procedures that can be performed on both the console and the CLI are specified in both.
-
-Confirm that the monitoring setting invalidation procedure is included.
-
-When there is cooperation with the opposite system, the timing of the first operation should be clarified.
-
-In the case of batch cooperation, please also check whether manual cooperation is required for the first time.
-
-Confirm whether it is necessary to detach the server (instance) with respect to LB.
-
-If necessary, incorporate that procedure.
-
-When changing the DB structure and manipulating large amounts of data, clarify the backup and rollback procedures and grasp necessary work time.
-
-We recommend that you conduct rehearsals with commercial or nearby data if possible.
-
-If explicit creation and deletion of various caches is necessary, specify the procedure.
-
-Confirm that the application procedures necessary for communication and API use are completed in cooperating external systems and services, and if possible verify them beforehand.
-
-Application - Please grasp the necessary number of days until completion of counterparty 's response and describe the contact point to act as contact point.
-
-3.3. Release Operation Before Implementation
+## 3.3. Release Operation Before Implementation
 Regarding what you can prepare in advance, it will be completed the day before work and check again just before release. Do not forget to review the preparation content.
 
 If risks or oversights that change the time schedule or procedures are changed at the preliminary preparation stage, promptly escalate to the responsible person and review the release plan.
