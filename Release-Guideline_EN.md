@@ -178,21 +178,20 @@ Here are some things to keep in mind as components to be released:
 Deciding the work order of deployment in considering the possible impact to application caused by structural / data change.
 ### 4.2.1 DB structure change
 * When there is a possibility that the assumption of the amount of data to be retained, such as table addition, may increase, check the free space of the dbspace of the creation environment.
-* Procedure of confirmation work on the day of release and procedures to deal with concrete thresholds and NG cases.
-* When changing to existing table (column addition / column name / change of data type and item length)
-* Confirm whether there is any index whose status is Invalid, and for indexes that are invalid, include procedures to re-create.
+* Prepare procedures for confirmation work on the day of release and procedures to deal with concrete thresholds and NG cases.
+* When changing to existing table (column addition / column name / change of data type and item length), confirm whether there is any index whose status is Invalid, and for indexes that are invalid, include procedures to re-create.
 ### 4.2.2 Data manipulation
 * Even when it is necessary to manipulate data, in principle, do not operate with manual (command, PHPMyAdmin, etc.).
- * Use a format that executes DML using the configuration management tool.
+* Use a format that executes DML using the configuration management tool.
 * For items that can be operated on the operation management screen, use that as much as possible.
 ### 4.2.3. Data migration
-* Be sure to rehearse when transferring data between environments.
-* Prepare specific check items and return procedure.
+* Be sure to rehearse when migrate data between environments.
+* Prepare specific check items and fail-back procedure.
 ## 4.3. About caching
-* To understand the type and usage of the system cache to be released.
+* Understand the type and usage of the system cache to be released.
 * If manual cache deletion is possible, include it in the procedure.
 * In the case of a cache that can not be deleted, grasp the time when the cache expires and share it with related parties.
 # 5. Review after release completion
 ## 5.1. Nearest hat / failure that occurred during release work and immediately after release
-* Examine the presence or absence of items to be checklisted and cooperate with the quality control personnel.
+* Examine the presence or absence of items to be checklisted and cooperate with the quality control department.
 * Posting on Talknote's "Quality Management (System-based Proper Complete)"
