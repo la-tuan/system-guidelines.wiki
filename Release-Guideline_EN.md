@@ -77,67 +77,56 @@ However, if there is a maintenance switchover, the period will be examined based
 * Ensure that environment settings such as personal home directory etc are not included in the procedure.
 * The work procedure itself adopts a method with as little risk as possible.
 * If risks occur, share and describe the risks content and recovery plans in advance with members.
-* Regarding not only the type of components, but also procedure documents should be templated and maintained so that they can be used.
+* Regarding not only the type of components, but also procedure documents should be templated and maintained so that they can be 
+used.
 * Team review should be carried out so that work can be performed other than the member who created the procedure manual.
-* When the workers are different for each component, keep in mind the timing of each release operation.
+* When the workers are different for each component, adjust properly the timing of each release operation.
 * When performing a preliminary release of some components, make sure that there is no influence on other components.
-* Consider substitution methods as much as possible in the process of adulthood.
-* Establish a back-off procedure in component units.
-* Be sure to decide whether you want to target all or only a part of the released objects.
-* During the release work, you should confirm to the relevant person whether the service can be released to general users.
-* If switching to maintenance is necessary, also create start and end procedures.
+* Consider alternative methods as much as possible if there are procedures depending on specific person.
+* Establish a roll-back procedure in component units.
+* Decide in advanced whether to release all or only a part of the released objects.
+* Confirm to the stakeholders whether or not the service can be used by general users during the release work.
+* If switching to maintenance mode is necessary, also create start and end procedures for that.
 * During maintenance, establish a method to confirm the operation verification of the service from the inside of the company.
 * For AWS, consider procedures where risks are minimized as much as possible, such as implementing deployment in AZ units.
 * Procedures that can be performed on both the console and the CLI are specified in both.
-* Confirm that the monitoring setting invalidation procedure is included.
+* Confirm that the invalidation monitoring setting procedure is included.
 * When there is cooperation with the opposite system, the timing of the first operation should be clarified.
 * In the case of batch cooperation, please also check whether manual cooperation is required for the first time.
-* Confirm whether it is necessary to detach the server (instance) with respect to LB.
-* If necessary, incorporate that procedure.
-* When changing the DB structure and manipulating large amounts of data, clarify the backup and rollback procedures and grasp necessary work time.
-* We recommend that you conduct rehearsals with commercial or nearby data if possible.
-* If explicit creation and deletion of various caches is necessary, specify the procedure.
+* Confirm whether it is necessary to detach the server (instance) from LB. If necessary, incorporate that procedure.
+* When changing the DB structure and manipulating large amounts of data, clarify the backup and rollback procedures and grasp the necessary work time　of those procedures.
+* Rehearsal with production or environment having nearby data is recommended to conduct if possible.
+* If explicit creation and deletion of caches is necessary, clarify and create that procedure.
 * Confirm that the application procedures necessary for communication and API use are completed in cooperating external systems and services, and if possible verify them beforehand.
-* Application - Please grasp the necessary number of days until completion of counterparty 's response and describe the contact point to act as contact point.
+* Application - Please grasp the necessary number of days until completion of counter-party 's response and describe the contact point to act as contact point.
 
-## 3.3. Release Operation Before Implementation
-Regarding what you can prepare in advance, it will be completed the day before work and check again just before release. Do not forget to review the preparation content.
+## 3.3. Before Release Operation Implementation
+Those that can be prepared in advance should be completed on the day before work and checked again before release. Do not forget to review the preparation content.
 
-If risks or oversights that change the time schedule or procedures are changed at the preliminary preparation stage, promptly escalate to the responsible person and review the release plan.
+If there are risks of changing time schedule or procedures or oversights found at the preliminary preparation stage, promptly escalate to the responsible person and review the release plan.
 
 Other points to consider are described below.
 
-Jobs, processes, batches to be stopped are properly stopped.
+* Jobs, processes, batches to be stopped are properly stopped.
+* When implementing maintenance mode switching, confirm that the service is in a maintenance state from the outside network.Confirmation should be carried out not only by developers but also by persons concerned.
+* When releasing work impacting to the alert monitoring, apply for disablement monitoring. If monitoring is conducted by outside partner company, check the application rules of the monitoring company and make an application without omission.
 
-When implementing maintenance switching, confirm that the service is in a maintenance state from the outside network.
-
-Confirmation should be carried out not only by developers but also by persons concerned.
-When releasing work affecting alert monitoring, you are applying for disablement monitoring.
-
-If you are entrusted with monitoring, check the application rules of the monitoring company and make an application without omission.
-3.4. When there is maintenance switching
+## 3.4. When there is maintenance switching
 The following points to consider when changing to maintenance will be described below.
 
-3.4.1. Verification during Maintenance
-Establish environments and methods that can be verified during maintenance.
+### 3.4.1. Verification during Maintenance
+* Establish environments and methods that can be verified during maintenance.
+* Prepare permission IP in advance.
+* When implementing temporary setting and link destination change for maintenance, make sure the contents before and after work.
+* Check for restrictions on verification during maintenance.
+* Regarding parts that can not be verified, prepare a procedure that allows prompt verification after cancellation of maintenance.
+* When simultaneously releasing with other cooperating services and systems, consider verification during maintenance on the opposite side.
 
-Prepare permission IP in advance.
-
-When implementing temporary setting and link destination change for maintenance, make sure the contents before and after work.
-
-Check for restrictions on verification during maintenance.
-
-Regarding parts that can not be verified, prepare a procedure that allows prompt verification after cancellation of maintenance.
-When simultaneously releasing with other cooperating services and systems, consider verification during maintenance on the opposite side.
-
-3.4.2. Maintenance release
-At the time of canceling maintenance, make sure that verification wording or function is not released.
-
-Particular attention should be paid when temporary setting change, such as direction of cooperation system.
-
-The timing of cancellation of maintenance should be consistent with project manager and service staff.
-
-Data may be registered due to actions of general users after cancellation, making data recovery, etc. difficult, which can be a major risk.
+### 3.4.2. Maintenance release
+* At the time of canceling maintenance, make sure that verification wording or function is not released.
+* Particular attention should be paid when temporary setting change, such as direction of cooperation system.
+* The timing of cancellation of maintenance should be consistent with project manager and service staff.
+* Data may be registered due to actions of general users after cancellation, making data recovery, etc. difficult, which can be a major risk.
 
 3.5. About switching back when release fails
 The following points to consider when switching backward is described.
