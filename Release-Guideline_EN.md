@@ -128,70 +128,71 @@ The following points to consider when changing to maintenance will be described 
 * Data may be registered due to actions of general users after cancellation, making data recovery, etc. difficult, which can be a major risk.
 
 ## 3.5. About switching back when release fails
-The following points to consider when switching backward is described.
+The following points to consider when fail-back is described.
 
-### 3.5.1. Implementation of return-to-return
-Release Procedure · List the points you should decide at the stage of developing the time schedule.
+### 3.5.1. Implementation of fail-back
+The points you should decide at the stage of developing the time schedule/release procedure are listed below.
 
-Criteria for returning
-Also assume a pattern caused by cooperating system side.
-The user influence is also organized beforehand together with the judgment criteria.
-Person in charge who makes judgment on returning
-Period during which you can switch back
-Be sure to decide when to make the final decision of switch back.
-Components to be switched back and versions to be switched back
-If the range varies depending on the cause of the return (judgment criterion), it is necessary to divide the pattern.
-When targeting multiple components, grasp the effect of time lag.
-Procedure of reversing work, time schedule
-### 3.5.2. Implementation of reversing work
-Do not be discouraged.
-To report to the stakeholders on the progress report, to switch back.
-As long as possible notify the time required for work and the date and time to be completed.
-When performing data recovery, you should obtain a dump of data before recovery if possible .
-Because it may be necessary to investigate the cause of the switchback or when the data is updated by the user in the non-normal system state.
-### 3.5.3. Motion after switching back
-Share the cause of the switch back to the related parties and negotiate the next action
-After switching back, you should check the status of other services and other systems that are cooperating.
-In case of a back-off of only the opposite system side, etc., confirm with the normality of the service in charge.
-# 4. Keep in mind each release component
+* Criteria for fail-back
+* Also assume a pattern caused by cooperating system side.
+* The user impact is also organized beforehand together with the judgment criteria.
+* Person in charge who makes judgment on fail-back
+* Period during which you can conduct fail-back
+* Be sure to decide when to make the final decision of sfail-back.
+* Components to be switched back and versions to be fail-back
+* If the range varies depending on the cause of the return (judgment criterion), it is necessary to divide the pattern.
+* When targeting multiple components, grasp the effect of time lag.
+* Procedure of fail-back work, time schedule
+
+### 3.5.2. Implementation of fail-back
+* Do not be impatient.
+* Report progress to the stakeholders before conducting fail-back.
+* Notify the time required for work and the date and time to be completed.
+* When performing data recovery, you should obtain a dump of data before recovery if possible .
+* Because it may be necessary to investigate the cause of the switchback or when the data is updated by the user in the non-normal system state.
+
+### 3.5.3. Action after fail-back
+Share the cause of the fail-back to the related parties and negotiate the next action
+After fail-back, you should check the status of other services and other systems that are cooperating.
+In case of a fail-back happening only on the opposite system side, etc., confirm the normality of the service with person in charge.
+# 4. Notes for each release component
 Here are some things to keep in mind as components to be released:
 
 ## 4.1. Application Deployment
-When git is used to manage release material, confirm that the target branch and refurbishment contents are included securely.
-For various caches, confirm that there is no state before deployment.
+* When git is used to manage release material, confirm that the target branch and refurbishment contents are included certainly.
+* For caches, confirm that there is no data of previous deployment.
 ### 4.1.2. Confirmation of Deployment Target
-When deploying, check the target server (instance).
-Perform double check if possible.
-When detaching the target server (instance) from the LB, make sure that there is no user access from the log etc, and then execute it.
-### 4.1.3. Connection with the opposite system
-In the initial cooperation, confirm the log etc and confirm that communication and response are surely received.
-If an unexpected error occurs, contact the counterpart system personnel promptly.
-In the case of a file I / F, items to be confirmed are listed below.
-Write permission to send / receive folder is as expected.
-The free space of the send / receive folder is sufficient.
-If possible, visually check whether the file was successfully transmitted to the destination recipient server.
-The send / receive file size must not be 0 byte etc.
-The contents of the transmission / reception file are normal.
-Special attention should be paid to character codes and so on.
+* When deploying, check the target server (instance).
+* Perform double check if possible.
+* When detaching the target server (instance) from the LB, make sure that there is no user access from the log etc, and then execute it.
+### 4.1.3. Connection with the opposite systems
+* In the initial(first time) cooperation, confirm that communication and response are surely received by log confirmation etc.
+* If an unexpected error occurs, contact the counterpart systems personnel promptly.
+* In the case of a file I / F, items to be confirmed are listed below.
+    Write permission to send / receive folder is as expected.
+    The free space of the send / receive folder is sufficient.
+    If possible, visually check whether the file was successfully transmitted to the destination recipient server.
+    The send / receive file size must not be 0 byte etc.
+    The contents of the transmission / reception file are normal. Special attention should be paid to character codes and so on.
 ## 4.2. DB operation
-Considering the possibility of influencing the application by structural / data change, deciding the work order with material deployment.
+Deciding the work order of deployment in considering the possible impact to application caused by structural / data change.
 ### 4.2.1 DB structure change
-When there is a possibility that the assumption of the amount of data to be retained, such as table addition, may increase, check the free space of the dbspace of the creation environment.
-Procedure of confirmation work on the day of release and procedures to deal with concrete thresholds and NG cases.
-When changing to existing table (column addition / column name / change of data type and item length)
-Confirm whether there is any index whose status is Invalid, and for indexes that are invalid, include procedures to re-create.
+* When there is a possibility that the assumption of the amount of data to be retained, such as table addition, may increase, check the free space of the dbspace of the creation environment.
+* Procedure of confirmation work on the day of release and procedures to deal with concrete thresholds and NG cases.
+* When changing to existing table (column addition / column name / change of data type and item length)
+* Confirm whether there is any index whose status is Invalid, and for indexes that are invalid, include procedures to re-create.
 ### 4.2.2 Data manipulation
-Even when it is necessary to manipulate data, in principle, do not operate with manual (command, PHPMyAdmin, etc.).
-Use a format that executes DML using the configuration management tool.
-For items that can be operated on the operation management screen, use that as much as possible.
+* Even when it is necessary to manipulate data, in principle, do not operate with manual (command, PHPMyAdmin, etc.).
+ * Use a format that executes DML using the configuration management tool.
+* For items that can be operated on the operation management screen, use that as much as possible.
 ### 4.2.3. Data migration
-Be sure to rehearse when transferring data between environments.
-Prepare specific check items and return procedure.
+* Be sure to rehearse when transferring data between environments.
+* Prepare specific check items and return procedure.
 ## 4.3. About caching
-To understand the type and usage of the system cache to be released.
-If manual cache deletion is possible, include it in the procedure.
-In the case of a cache that can not be deleted, grasp the time when the cache expires and share it with related parties.
+* To understand the type and usage of the system cache to be released.
+* If manual cache deletion is possible, include it in the procedure.
+* In the case of a cache that can not be deleted, grasp the time when the cache expires and share it with related parties.
 # 5. Review after release completion
 ## 5.1. Nearest hat / failure that occurred during release work and immediately after release
-Examine the presence or absence of items to be checklisted and cooperate with the quality control personnel.
-Posting on Talknote's "Quality Management (System-based Proper Complete)"
+* Examine the presence or absence of items to be checklisted and cooperate with the quality control personnel.
+* Posting on Talknote's "Quality Management (System-based Proper Complete)"
