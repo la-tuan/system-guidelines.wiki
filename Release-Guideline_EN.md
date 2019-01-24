@@ -73,10 +73,10 @@ However, if there is a maintenance switchover, the period will be examined based
 
 ## 3.2. Release procedure manual
 * Describe release procedures as clearly as possible in component units.
-* Review procedures dependent on personal development environment or clarify procedures for building required environment settings.
-* Ensure that environment settings such as personal home directory etc are not included in the description in the procedure manual.
+* For procedures that depend on personal development environment, modify them or clarify the necessary environment setting steps deal with environment difference in procedure.
+* Ensure that environment settings such as personal home directory etc are not included in the procedure.
 * The work procedure itself adopts a method with as little risk as possible.
-* If risks occur, share their contents and recovery plans in advance with members and describe them.
+* If risks occur, share and describe the risks content and recovery plans in advance with members.
 * Regarding not only the type of components, but also procedure documents should be templated and maintained so that they can be used.
 * Team review should be carried out so that work can be performed other than the member who created the procedure manual.
 * When the workers are different for each component, keep in mind the timing of each release operation.
