@@ -118,20 +118,19 @@ The following points to consider when changing to maintenance will be described 
 * Establish environments and methods that can be verified during maintenance.
 * Prepare permission IP in advance.
 * When implementing temporary setting and link destination change for maintenance, make sure the contents before and after work.
-* Check for restrictions on verification during maintenance.
-* Regarding parts that can not be verified, prepare a procedure that allows prompt verification after cancellation of maintenance.
+* Check for restrictions on verification during maintenance. Regarding parts that can not be verified, prepare a procedure that allows promptly verification after cancellation of maintenance.
 * When simultaneously releasing with other cooperating services and systems, consider verification during maintenance on the opposite side.
 
 ### 3.4.2. Maintenance release
 * At the time of canceling maintenance, make sure that verification wording or function is not released.
 * Particular attention should be paid when temporary setting change, such as direction of cooperation system.
-* The timing of cancellation of maintenance should be consistent with project manager and service staff.
+* The timing of cancellation of maintenance should be mutual recognized with project manager and service staffs in advance.
 * Data may be registered due to actions of general users after cancellation, making data recovery, etc. difficult, which can be a major risk.
 
-3.5. About switching back when release fails
+## 3.5. About switching back when release fails
 The following points to consider when switching backward is described.
 
-3.5.1. Implementation of return-to-return
+### 3.5.1. Implementation of return-to-return
 Release Procedure · List the points you should decide at the stage of developing the time schedule.
 
 Criteria for returning
@@ -144,27 +143,27 @@ Components to be switched back and versions to be switched back
 If the range varies depending on the cause of the return (judgment criterion), it is necessary to divide the pattern.
 When targeting multiple components, grasp the effect of time lag.
 Procedure of reversing work, time schedule
-3.5.2. Implementation of reversing work
+### 3.5.2. Implementation of reversing work
 Do not be discouraged.
 To report to the stakeholders on the progress report, to switch back.
 As long as possible notify the time required for work and the date and time to be completed.
 When performing data recovery, you should obtain a dump of data before recovery if possible .
 Because it may be necessary to investigate the cause of the switchback or when the data is updated by the user in the non-normal system state.
-3.5.3. Motion after switching back
+### 3.5.3. Motion after switching back
 Share the cause of the switch back to the related parties and negotiate the next action
 After switching back, you should check the status of other services and other systems that are cooperating.
 In case of a back-off of only the opposite system side, etc., confirm with the normality of the service in charge.
-4. Keep in mind each release component
+# 4. Keep in mind each release component
 Here are some things to keep in mind as components to be released:
 
-4.1. Application Deployment
+## 4.1. Application Deployment
 When git is used to manage release material, confirm that the target branch and refurbishment contents are included securely.
 For various caches, confirm that there is no state before deployment.
-4.1.2. Confirmation of Deployment Target
+### 4.1.2. Confirmation of Deployment Target
 When deploying, check the target server (instance).
 Perform double check if possible.
 When detaching the target server (instance) from the LB, make sure that there is no user access from the log etc, and then execute it.
-4.1.3. Connection with the opposite system
+### 4.1.3. Connection with the opposite system
 In the initial cooperation, confirm the log etc and confirm that communication and response are surely received.
 If an unexpected error occurs, contact the counterpart system personnel promptly.
 In the case of a file I / F, items to be confirmed are listed below.
@@ -174,25 +173,25 @@ If possible, visually check whether the file was successfully transmitted to the
 The send / receive file size must not be 0 byte etc.
 The contents of the transmission / reception file are normal.
 Special attention should be paid to character codes and so on.
-4.2. DB operation
+## 4.2. DB operation
 Considering the possibility of influencing the application by structural / data change, deciding the work order with material deployment.
-4.2.1 DB structure change
+### 4.2.1 DB structure change
 When there is a possibility that the assumption of the amount of data to be retained, such as table addition, may increase, check the free space of the dbspace of the creation environment.
 Procedure of confirmation work on the day of release and procedures to deal with concrete thresholds and NG cases.
 When changing to existing table (column addition / column name / change of data type and item length)
 Confirm whether there is any index whose status is Invalid, and for indexes that are invalid, include procedures to re-create.
-4.2.2 Data manipulation
+### 4.2.2 Data manipulation
 Even when it is necessary to manipulate data, in principle, do not operate with manual (command, PHPMyAdmin, etc.).
 Use a format that executes DML using the configuration management tool.
 For items that can be operated on the operation management screen, use that as much as possible.
-4.2.3. Data migration
+### 4.2.3. Data migration
 Be sure to rehearse when transferring data between environments.
 Prepare specific check items and return procedure.
-4.3. About caching
+## 4.3. About caching
 To understand the type and usage of the system cache to be released.
 If manual cache deletion is possible, include it in the procedure.
 In the case of a cache that can not be deleted, grasp the time when the cache expires and share it with related parties.
-5. Review after release completion
-5.1. Nearest hat / failure that occurred during release work and immediately after release
+# 5. Review after release completion
+## 5.1. Nearest hat / failure that occurred during release work and immediately after release
 Examine the presence or absence of items to be checklisted and cooperate with the quality control personnel.
 Posting on Talknote's "Quality Management (System-based Proper Complete)"
