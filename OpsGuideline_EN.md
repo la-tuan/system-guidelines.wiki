@@ -2,15 +2,14 @@
 In this guideline, guidelines on system operation in mediba are divided into the following major items, and they are respectively determined.
 
 ## Definition of terms
-Operation
+* Operation
+  * Steady work that maintains the system.
 
- Steady work that maintains the system.
 * Maintenance
+  * System restoration and system update work
 
- System restoration and system update work
 * User
-
- Service and system users.
+  * Service and system users.
 
 ## 1. Basic idea of ​​guidelines
 ### 1.1 Objectives
