@@ -352,7 +352,7 @@ In the integration test, we check the interfaces of the functions that are relat
 * Correction of the detected fault has been completed and it has been completed until the retest.
 * If there is a case that can not be digested or if you do not cope with the correction of the found problem, explain to the responsible person and get approval.
 
-## 7. Overall test
+## 7. System test
 
 ### 7.1 Preparation for test implementation
 
@@ -361,10 +361,10 @@ In the integration test, we check the interfaces of the functions that are relat
 * Standards for schedule change are defined.
 * The development content has been clarified.
 * The scope to conduct the test has been clarified.
-* The circumstances under which the test is carried out have been clarified.
+* The test environment under which the test is carried out have been clarified.
 * It is clarified how the detected failure is reported.
 * Standards for schedule change are defined.
-* Sharing and acceptance of renovated development content to stakeholders.
+* Sharing　renovated development content to stakeholders,　and get approval for　that.
 * Criteria for ending is established.
 * When the creator is absent, another developer is allowed to implement similar contents.
 * When personal information is included in development content,
@@ -377,7 +377,7 @@ In the integration test, we check the interfaces of the functions that are relat
 * Confirm the test data necessary for carrying out the test.
 * Check necessary tools and environment.
 * Plan a concrete test execution content from an abstract test scope.
-* Establish criteria to end the test
+* Establish the test　end criteria 
 * Obtain compliance with stakeholders on the content of analysis and design that you have created.
 * Items to decide below
    * Stakeholders: XXX service, person in charge: YYY
@@ -395,7 +395,7 @@ In the integration test, we check the interfaces of the functions that are relat
 * Specify the required test cases with priorities (execution order, test procedure, etc.) as scripts, prepare the test environment and execute.
 * Create test environment and test data based on the execution procedure and confirm that it is prepared correctly.
 * Record the execution result and compare the expected result.
-* When a problem is confirmed, check if reproducibility can be taken, and report and report ticket as a bug.
+* When a problem (defect) is confirmed, check that reproducibility can be taken, and bug ticket was created.
 
 ### 7.4 Termination work
 
@@ -405,7 +405,7 @@ In the integration test, we check the interfaces of the functions that are relat
 
 ## 8. Fault and monitoring test
 
-In case of failure, we verify that the system operates as expected, that no unintentional operation occurs.
+In case of failure, we verify that the system operates as expected, and there is no unintentional operation occurred.
 If the failure recovery method has already been decided, check that the response and recovery method at the time of failure is correct and there is no leakage.
 The test may include error detection at the occurrence of a failure and confirmation of backup / recovery.
 Evaluate the test results and reflect them in the disaster recovery procedure and operational design.
@@ -415,9 +415,9 @@ Evaluate the test results and reflect them in the disaster recovery procedure an
 Test contents are created based on test basis such as SLA and failure recovery manual.
 When trouble occurs, confirm that service can be continued according to SLA.
 It is desirable to consider the contents of confirmation assuming user influence under the situation where each server is down and performance degradation in the system configuration.
-Therefore, consider the influence on end users, business users who perform trafficking work, etc., and check whether appropriate display and correspondence are done.
-Also, consider the user's influence when recovering at the time of failure recovery and consider the contents of confirmation.
-Consider the test content considering the influence on the system caused by the failure.
+Therefore, consider the impact on end users, business users who perform trafficking work, etc., and check whether appropriate display and correspondence are done.
+Also, consider the user's impact when recovering at the time of failure recovery and consider the contents of confirmation.
+Plan the test content in considering with impact on the system caused by the failure.
 
 Below is an example of the test contents.
 
