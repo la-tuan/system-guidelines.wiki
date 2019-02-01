@@ -64,3 +64,23 @@ Items to be mainly aware of in test execution are described below.
 | Unit Test | Development Engineer | Development Environment |
 | Integration Test | Development Engineer / Quality Control Officer | Development Environment / Staging Environment |
 | Comprehensive Test | Service Representative / Quality Control Officer | Staging Environment / Commercial Environment |
+
+* The conditions under which tests are divided into each test level are as follows. (Under consideration of detailed image condition below)
+
+| Development system | KDDI service grade | Personal information handling availability | Settlement · Charging · Point related function presence / absence | Development scope | Unit test implementation | Concatenation test implementation | Comprehensive test implementation |
+| ------------ | ------------------------ | -------------------- | ---------------------------------- | -------------------- | ---------------- | ---------------- | ---------------- |
+| au service | carrier grade | yes | yes | new | ○ | ○ | ○ |
+| au service | carrier grade | yes | yes | added / repaired | ○ | ○ | ○ |
+| au service | career grade | yes | yes | large scale renewal | ○ | ○ | ○ |
+| au service | carrier grade | no | yes | new | ○ | ○ | ○ |
+| au service | carrier grade | no | yes | addition / repair | ○ | ○ | ○ |
+| au service | carrier grade | no | yes | large scale renewal | ○ | ○ | ○ |
+| au service | carrier grade | yes | no | new | ○ | ○ | ○ |
+| au service | carrier grade | yes | no | addition / repair | ○ | ○ | ○ |
+| au service | career grade | yes | no | major renewal | ○ | ○ | ○ |
+| au service | carrier grade | no | no | new | ○ | ○ | ○ |
+| au service | carrier grade | no | no | addition / repair | ○ | ○ | ○ |
+| au service | career grade | none | none | large scale renewal | ○ | ○ | ○ |
+| au service | quasi-carrier grade | yes | yes | new | ○ | ○ | ○ |
+| au service | Internet grade | yes | yes | new | ○ | ○ | ○ |
+| mediba own company | - | yes | yes | new · added · repair | ○ | ○ | ○ |
