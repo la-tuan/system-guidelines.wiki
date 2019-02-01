@@ -203,8 +203,8 @@ Measure the processing capacity and response time per unit time by checking the 
   * It meets the performance requirement value by considering increase of the number of accesses in the future
   * If the centralized access is predicted on a specific day / time after release, such as New Year's holidays, the performance test need to be conducted at these estimated number of accesses. Or the workaround measures in operation have been decided (for example: increase the number of servers)
 * Response Time
-  * Response time under each condition satisfies the requirement for user access
-    * Response time in consideration with E2E is not measured by tool, so be careful
+  * Response time under each condition satisfies the requirement for user access
+  * Response time in consideration with E2E is not measured by tool, so be careful
 * Transaction data volume
   * Considering data volume increase in the next two years
     * It meets the response requirement for user access
@@ -216,7 +216,7 @@ Measure the processing capacity and response time per unit time by checking the 
 #### 4.1.2 Stress check / limit performance
 ##### Validation contents
 * Verification of burst line
-  * Not only verification that satisfies the specified performance requirement but also confirm the limit value to what system can withstand
+  * Not only verification that satisfies the specified performance requirement but also confirm the limit value to what system can withstand
 
 ##### Confirmation method
 * Increase about 5 req / sec
@@ -275,20 +275,20 @@ Assuming actual operation, confirm whether the following points have been follow
     * Dynamic module that becomes effective only at event
     * Difference in amount of data to be referenced, data type
 
-### 4.4 Creating a Test Environment
+### 4.4 Test environment creation
 
 Being in an environment assuming actual operation
 
 * Server resource
-  * Differences in performance between test resources and commercial resources, such as CPU and memory, can be considered
+  * Consider differences in performance between test resources and commercial(production) resources, such as CPU and memory etc.
 * Cache mechanism
-  * Cache mechanism dependent on HW has the same configuration as commercial
+  * About Cache mechanism dependent on HW, configure it in the same structure with commercial
 * Replication
-  * Being able to consider resources that run in parallel
-    * Replication, write delay, etc.
+  * Consider resources that run in parallel
+    * Replication, write delay, etc.
 * Database
-  * The amount of test data is to be considered in operation in a commercial environment
-  * Make the environment suitable to the commercial environment as much as possible.
+  * Test data amount is considered with operation in commercial environment
+  * Make the environment nearby the commercial environment as much as possible.
     * Data type (file, text etc)
     * Data length
     * Number
