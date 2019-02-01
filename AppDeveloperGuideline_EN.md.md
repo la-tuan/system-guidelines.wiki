@@ -232,16 +232,16 @@ The items you want to keep in mind when developing front ends such as HTML, Ajax
 - iOS 4.3 and Android 4.0 or less are excluded from targets because memory contents can be dumped
 
 ### 6.3 Communication
-- Designing applications under the premise that lines and WiFi provided by ISP are not secure
+- Design applications under the premise that lines and WiFi provided by ISP are not secure
 - Be sure to check that the SSL certificate is valid
 - Check the domain to communicate with the application (especially when updating the application internally, check the tokens and allow updates only on communication from the authorized system)
-- To introduce a mechanism that refuses HTTP communication as a countermeasure against tools to tamper with HTTPS communication using SSLStrip and others
-- If possible, make sure you know that you are SSL communicating on the UI
-- to use a certificate signed with a trusted CA
+- Consider mechanism such as HTTPS communication using SSLStrip etc., that refuses HTTP communication as a countermeasure against tools to tamper with HTTP
+- If possible, let users know that SSL are being communicated by showing on the UI
+- Use a certificate signed with a trusted CA
 
 ### 6.4 Secure storage of data
-- To distinguish what kind of data is stored in the device and to divide how to store and use data according to the level
-- Implement it so that sensitive information is not saved in the device but saved on the server side
+- Distinguish what kind of data is stored in the device , how to store/use data according to the level
+- Implement so that sensitive information is not saved in the device but saved on the server side
 - Do not save cache data or temporary data on shared storage
 - When saving sensitive information, save it after encrypting it using AES etc. (Be careful not to be displayed in cache or log)
 - When generating the encryption key, use PBKDF 2 and stretch the hash value (about 1000 times depending on the capacity of the system)
@@ -252,16 +252,16 @@ The items you want to keep in mind when developing front ends such as HTML, Ajax
 - Do not save sensitive information in common string variables, use arrays etc (there are cases where you can still reference even if new values ​​are substituted in memory)
 - Do not store sensitive information on external storage such as SD card
 - Incorporate a mechanism that can delete sensitive information using remote wipe etc.
-- To substitute data such as account number that does not need to be directly displayed to the user with a token or the like and not to store unnecessary sensitive information on the device
+- To substitute data such as account number that does not need to be directly displayed to the user with a token , and not to store unnecessary sensitive information on the device
 
 ### 6.5 Session management
-- The application activates the login status of the user, and checks it at the screen transition
+- Let application activates the login status of the user, and checks it at the screen transition
 - Release the memory if the user's session expires
-- Designed so that the session ID can be invalidated on the server side
+- Design so that the session ID can be invalidated on the server side
 - To invalidate expired sessions, we recommend that you keep fewer timeout values
 
 ### 6.6 About using third party libraries and code
-- Check whether it is a trusted library, before use
+- Check whether it is a trusted library, before using
   - Sharing within the company and keeping it structured so as to obtain approval
 - Manage the name and version of the framework to be used, and keep track of patches and vulnerability information
 - If you have external resource provision (Javascript etc) such as ad network, please check with us beforehand whether it is safe to pay attention or not
