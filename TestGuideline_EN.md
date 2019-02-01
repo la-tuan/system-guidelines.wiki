@@ -186,6 +186,108 @@ echo "Process 3";
 
 ##### 3.2.3.2 Boundary value analysis method
 
-* How to check the execution result by executing the program with the value that is the boundary between the effective equivalence and the invalid equivalence as the input value
-  * If the effective equivalence is greater than or equal to 0 and less than 1000, invalid equivalence is less than 0 and greater than or equal to 1000
+* How to check the execution result by executing the program with the value that is the boundary between the valid equivalence and the invalid equivalence as the input value
+  * If the valid equivalence is greater than or equal to 0 and less than 1000, invalid equivalence is less than 0 and greater than or equal to 1000
     * Boundary values are -1, 0, 999, 1000
+
+## 4. Performance test
+
+It verifies the performance whether performance satisfying the requirement comes out.
+Measure the processing capacity and response time per unit time by checking the content, quantity, and density test data that imitates actual work and check whether it is within the assumed range.
+
+### 4.1 Validation contents by test type
+#### 4.1.1 Target Performance
+##### Validation contents
+* Performance verification at peak time
+* Number of concurrent accesses (instantaneous wind speed)
+  * It meets the performance requirement value by considering increase of the number of accesses in the future
+  * If the centralized access is predicted on a specific day / time after release, such as New Year's holidays, the performance test need to be conducted at these estimated number of accesses. Or the workaround measures in operation have been decided (for example: increase the number of servers)
+* Response Time
+  * Response time under each condition satisfies the requirement for user access
+    * Response time in consideration with E2E is not measured by tool, so be careful
+* Transaction data volume
+  * Considering data volume increase in the next two years
+    * It meets the response requirement for user access
+    * It meets the requirement of batch processing (for example, processing is completed within 10 minutes in the case of 10 minute cycle processing)
+
+##### Confirmation method
+* Assumption at appeal or peak traffic time period (average x concentration rate)
+
+#### 4.1.2 Stress check / limit performance
+##### Validation contents
+* Verification of burst line
+  * Not only verification that satisfies the specified performance requirement but also confirm the limit value to what system can withstand
+
+##### Confirmation method
+* Increase about 5 req / sec
+
+#### 4.1.3 Long time driving
+##### Validation contents
+* Stable operation verification
+
+##### Confirmation method
+* Continue to take peak traffic for more than 10 minutes
+
+### 4.2 Items to be checked at the time of verification
+* Report throughput, number of errors in load tool
+* Web server resource (CPU, memory, loadaverages, DiskIO)
+* DB resources
+* Slow query
+  * As a general rule, queries that take 100 ms or more are targets of tuning, excepting for those having specific reasons
+  * Reference: SLA with KDDI regarding response is "average response time 2 seconds, latest delay 4 seconds"
+* Cache Hit Ratio (to check in a state where the cache is effective and not effective)
+* Error log
+
+### 4.3 Test scenarios creation points.
+
+* Number of requests to each page are calculated from PV ratio
+* Pages and functions focused on appeal etc.
+
+Assuming actual operation, confirm whether the following points have been followed in the scenario
+
+* Transaction type
+  * Scenarios corresponding to each transaction types(read, write, composite) are prepared
+    * Get data by accessing a specific URL by Get
+    * Data creation / update by Post / Put / Patch etc.
+    * Data deletion by Delete
+    * Even if the frequency of use is low, those that are assumed to have a high specific load such as file DL and list display will be examined
+
+* Places subject to load
+  * A scenario assuming the load situation on each resource and module is prepared and the following items are included as confirmation items
+    * Cache design
+      * Cache hit ratio, cache type (page, memory, query, CDN)
+    * Consideration of parallel resources, number of DB connections
+  * The part to be measured in one scenario are clarified ( Don't test on server stand alone)
+    * Cache mechanism
+    * Web server
+    * DB
+    * Other (KVS, etc.)
+* The cases of load increasing etc are considering 
+  * Momentary load increase due to burst traffic etc.
+  * Load time
+  * Load rise speed, trend
+* Responding to events
+  * In certain events (such as day of Smart Pass), changes in UI and conductors may occur, and loading methods and locations may differ significantly from normal times. In such a case, create a separate scenario that takes the following into account and test it
+    * Variations in page capacity, such as number of images and image size
+    * Dynamic module that becomes effective only at event
+    * Difference in amount of data to be referenced, data type
+
+### 4.4 Creating a Test Environment
+
+Being in an environment assuming actual operation
+
+* Server resource
+  * Differences in performance between test resources and commercial resources, such as CPU and memory, can be considered
+* Cache mechanism
+  * Cache mechanism dependent on HW has the same configuration as commercial
+* Replication
+  * Being able to consider resources that run in parallel
+    * Replication, write delay, etc.
+* Database
+  * The amount of test data is to be considered in operation in a commercial environment
+  * Make the environment suitable to the commercial environment as much as possible.
+    * Data type (file, text etc)
+    * Data length
+    * Number
+    * Capacity per file
+    * Overall capacity
