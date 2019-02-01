@@ -289,8 +289,8 @@ Being in an environment assuming actual operation
 * Database
   * Test data amount is considered with operation in commercial environment
   * Make the environment nearby the commercial environment as much as possible.
-    * Data type (file, text etc)
-    * Data length
-    * Number
-    * Capacity per file
-    * Overall capacity
+    * Data type (file, text etc)
+    * Data length
+    * Number
+    * Capacity per file
+    * Overall capacity
