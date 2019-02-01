@@ -262,16 +262,16 @@ The items you want to keep in mind when developing front ends such as HTML, Ajax
 
 ### 6.6 About using third party libraries and code
 - Check whether it is a trusted library, before using
-  - Sharing within the company and keeping it structured so as to obtain approval
+  - Sharing within the company and obtain approval
 - Manage the name and version of the framework to be used, and keep track of patches and vulnerability information
-- If you have external resource provision (Javascript etc) such as ad network, please check with us beforehand whether it is safe to pay attention or not
+- If you have external resource provision (Javascript etc) such as ad network, please pay attention to check with company beforehand whether it is safe  or not
 
 ### 6.7 About provisioning, distribution and testing
 - Implement a compulsory update so that the provider can control the application version on the provider side
 - Delete older version applications with security issues from AppStore etc.
 - Perform API vulnerability testing on a regular basis
 - Before releasing, make sure that obfuscation processing is being done
-- use a certificate issued from a trusted CA and sign the application
+- Use a certificate issued from a trusted CA and sign the application
 
 
 ## 7. Internal application handling personal information
@@ -279,9 +279,9 @@ The items you want to keep in mind when developing front ends such as HTML, Ajax
 Please pay attention to the following points when developing in-house application handling personal information.
 
 - In principle, there is no function to download all items at once
-- Designing as browsing, editing, deleting etc as an architecture based on Need-to-know, it can divide the authority for required functions and give it
-- Designed to be able to acquire operation history
+- About browsing, editing, deleting etc, design an architecture that can divide/grant the authority for required functions based on Need-to-know.
+- Design be able to acquire operation history
   - Operation history should be saved for at least 1 year
-- Restricting access sources
+- Restricting accesses base on access sources
 - E-mail address, address and telephone number are partially masked with an asterisk except for really necessary screens
 - Do not include personal information in GET request
