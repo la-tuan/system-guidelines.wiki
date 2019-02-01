@@ -127,9 +127,9 @@ Below is a pattern to effectively unit test. (Reference: http://xunitpatterns.co
 Percentage of statements executed at least once among all statements (instructions, statements) in the source code
 
 ##### 3.2.2.1.2 Branch Coverage (Branch Coverage) / C1
-Percentage of branches that were tested at least once among all branches (branches) in the source code
-It is necessary to execute both when the condition is satisfied and when it is not taken
+Percentage of branches that were tested at least once among all branches (branches) in the source code.
+It is necessary to execute both when the condition is satisfied and when it is not taken.
 
 ##### 3.2.2.1.3 Condition Coverage (Conditional Coverage) / C2
-Percentage at which both conditions of establishment and failure have been executed for the condition set in the branch
-When a plurality of conditions are set in the branch, whether execution is executed for each condition is checked
+Percentage at which both conditions of　success  and failure have been executed for the condition set in the branch.
+When a plurality of conditions are set in the branch, whether execution for each condition is checked.
