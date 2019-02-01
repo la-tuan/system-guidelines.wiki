@@ -172,3 +172,20 @@ echo "Process 3";
     * $ type == "A" FALSE, $ type == "B" TRUE, $ type == "C" FALSE
     * $ type == "A" FALSE, $ type == "B" FALSE, $ type == "C" TRUE
     * $ type == "A" FALSE, $ type == "B" FALSE, $ type == "C" FALSE
+
+#### 3.2.3 Black box test
+
+* What is the black box test?
+  * Test to see if the correct result is output as specified for a certain input
+  * Pay attention to inputs and results and judge pass / fail of the test
+
+##### 3.2.3.1 Equivalent splitting method
+
+* A method of preparing respective representative values of "Valid equivalence" which is the input value expected by the program and "invalid equivalent", and confirming the execution result by using them as input values
+  * Valid equivalence is greater than or equal to 0 and less than 1000, invalid equivalence is less than 0 and above 1000
+
+##### 3.2.3.2 Boundary value analysis method
+
+* How to check the execution result by executing the program with the value that is the boundary between the effective equivalence and the invalid equivalence as the input value
+  * If the effective equivalence is greater than or equal to 0 and less than 1000, invalid equivalence is less than 0 and greater than or equal to 1000
+    * Boundary values are -1, 0, 999, 1000
