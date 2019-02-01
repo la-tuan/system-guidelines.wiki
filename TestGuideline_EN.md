@@ -155,19 +155,20 @@ echo "Process 3";
     * $ type == "A" TRUE (process 1)
     * $ type == "C" TRUE (process 2)
 * Branch coverage (branching coverage) / C1
-  * The test case consists of the following 4 coverage rates 100% (2 * 2 = 4 ways)
-    * $ type == "A" or $ type == "B" TRUE, $ type == "C" TRUE (invalid)
-    * $ type == "A" or $ type == "B" TRUE, $ type == "C" FALSE
-    * $ type == "A" or $ type == "B" FALSE, $ type == "C" TRUE
-    * $ type == "A" or $ type == "B" FALSE, $ type == "C" FALSE
+    * The test case consists of the following 4 coverage rates 100% (2 * 2 = 4 ways)
+        * $ type == "A" or $ type == "B" TRUE, $ type == "C" TRUE (invalid)
+        * $ type == "A" or $ type == "B" TRUE, $ type == "C" FALSE
+        * $ type == "A" or $ type == "B" FALSE, $ type == "C" TRUE
+        * $ type == "A" or $ type == "B" FALSE, $ type == "C" FALSE
+
 * Condition coverage (coverage coverage) / C2
-  * The test case has the following 8 coverage ratios of 100%
-  * Disassemble the first condition and capture it as three branches (2 ^ 3 = 8 ways)
-    * $ type == "A" TRUE, $ type == "B" TRUE, $ type == "C" TRUE (invalid)
-    * $ type == "A" TRUE, $ type == "B" TRUE, $ type == "C" FALSE (invalid)
-    * $ type == "A" TRUE, $ type == "B" FALSE, $ type == "C" TRUE (invalid)
-    * $ type == "A" TRUE, $ type == "B" FALSE, $ type == "C" FALSE
-    * $ type == "A" FALSE, $ type == "B" TRUE, $ type == "C" TRUE (invalid)
-    * $ type == "A" FALSE, $ type == "B" TRUE, $ type == "C" FALSE
-    * $ type == "A" FALSE, $ type == "B" FALSE, $ type == "C" TRUE
-    * $ type == "A" FALSE, $ type == "B" FALSE, $ type == "C" FALSE
+    * The test case has the following 8 coverage ratios of 100%
+    * Disassemble the first condition and capture it as three branches (2 ^ 3 = 8 ways)
+        * $ type == "A" TRUE, $ type == "B" TRUE, $ type == "C" TRUE (invalid)
+        * $ type == "A" TRUE, $ type == "B" TRUE, $ type == "C" FALSE (invalid)
+        * $ type == "A" TRUE, $ type == "B" FALSE, $ type == "C" TRUE (invalid)
+        * $ type == "A" TRUE, $ type == "B" FALSE, $ type == "C" FALSE
+        * $ type == "A" FALSE, $ type == "B" TRUE, $ type == "C" TRUE (invalid)
+        * $ type == "A" FALSE, $ type == "B" TRUE, $ type == "C" FALSE
+        * $ type == "A" FALSE, $ type == "B" FALSE, $ type == "C" TRUE
+        * $ type == "A" FALSE, $ type == "B" FALSE, $ type == "C" FALSE
