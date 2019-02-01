@@ -67,7 +67,7 @@ Items to be mainly aware of in test execution are described below.
 
 * The conditions under which tests are divided into each test level are as follows. (Under consideration of detailed image condition below)
 
-| Development system | KDDI service grade | Personal information handling availability | Settlement · Charging · Point related function presence / absence | Development scope | Unit test implementation | Concatenation test implementation | Comprehensive test implementation |
+| Development system | KDDI service grade | Personal information handling | Settlement · Charging · Point related function | Development scope | Unit test implementation | Integration test implementation | Comprehensive test implementation |
 | ------------ | ------------------------ | -------------------- | ---------------------------------- | -------------------- | ---------------- | ---------------- | ---------------- |
 | au service | carrier grade | yes | yes | new | ○ | ○ | ○ |
 | au service | carrier grade | yes | yes | added / repaired | ○ | ○ | ○ |
