@@ -31,31 +31,35 @@ Define a test schedule for each test level so that you can achieve the purpose o
 ### 2.2.5 Test execution environment
 Define the environment under which the test is executed and the environmental conditions such as device, OS, browser, native application and so on.
 ### 2.2.6 Communication plan, stakeholders
-Define defect report destination tool, implementation result, members who need the test report, bug separation member, project manager etc.
+Define defect report tool, members who need implementation result/ test report, bug separation members, project manager etc.
 ### 2.2.7 Test criteria
 Define start conditions, termination criteria, interruption criteria, additional criteria, and so on.
 ### 2.2.8 Test Deliverables
-Define artifacts such as Master Test Plan, Level Test Plan, Test Design Document, Test Case, Defect Report, Test Report.
+Define deliverables such as Master Test Plan, Level Test Plan, Test Design Document, Test Case, Defect Report, Test Report.
 ## 2.3 Items to be defined in the test plan
 Items to be mainly aware of in test execution are described below.
 
 ### 2.3.1 About test level
-Define the test level to be performed depending on development scale, importance level, difficulty level, purpose of service, etc. and details to be executed at each test level.
+* Define the test level to be performed depending on development scale, importance level, difficulty level, purpose of service, etc. and details to be executed at each test level.
+* Test level refers to the stage of test work to systematically manage in a development project, such as unit test, join test, and comprehensive test.
+* In mediba, projects that satisfy the following conditions are handled as development projects with high importance and difficulty level. Let's run the test level on multiple levels.
 
-Test level refers to the stage of test work to systematically manage in a development project, such as unit test, join test, and comprehensive test.
+ * New construction service, system
+ * Large scale renewal
+ * Project that dealt with acquisition / display of personal information
+ * New development and reconstruction related to point function
+ * New development/modification related to billing function
+ * Projects with high SLA standards (Life Media, KDDI Service, etc.)
+ * Business requirements and operational requirements are complicated and the difficulty level of the overall requirement is high
+ * New and existing development deal with Advertisement 
+ * A case using a new design method at the front end
+ * Project having concern about display depending on device model
 
-In mediba, projects that satisfy the following conditions are handled as development projects with high importance and difficulty level. Let's run the test level on multiple levels.
 
-New construction service, system
-Large scale renewal
-Items where acquisition / display of personal information is handled
-New development and reconstruction related to point function
-New development related to billing function, work with modification
-Projects with high SLA standards (Life Media, KDDI Service, etc.)
-Business requirements and operational requirements are complicated and the difficulty level of the overall requirement is high
-Advertisement deals with new and existing development
-A case using a new design method at the front end
-Items with concern about display depending on model
+
 Below is a list of test levels and corresponding executing personnel and testing environment.
 
 In principle, the executing staff will be responsible for the relevant test level.
+***
+
+***
