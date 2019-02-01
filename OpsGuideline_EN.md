@@ -19,9 +19,9 @@ These guidelines are aimed at facilitating operation and maintenance work in the
 It applies to operations related to system operation and maintenance work.
 
 ### 1.3. Management of these guidelines
- 1. Management of this guideline shall be the operation / maintenance department.
- 1. These guidelines shall be reviewed as appropriate when it is judged that review is necessary.
- 1. Post these guidelines in places where they can be viewed from within the company.
+* Management of this guideline shall be the operation / maintenance department.
+* These guidelines shall be reviewed as appropriate when it is judged that review is necessary.
+* Post these guidelines in places where they can be viewed from within the company.
 
 ## 2. Requirements for configuration management and maintenance
 ### 2.1. Account Management
