@@ -84,3 +84,52 @@ Items to be mainly aware of in test execution are described below.
 | au service | quasi-carrier grade | yes | yes | new | ○ | ○ | ○ |
 | au service | Internet grade | yes | yes | new | ○ | ○ | ○ |
 | mediba own company | - | yes | yes | new · added · repair | ○ | ○ | ○ |
+
+# 3. Unit Test
+In the unit test, we verify whether the behavior of program(unit level) is as specified by the specification.
+Writing unit tests will lead to clarification and guarantee of specifications by describing the specifications of the target classes and methods as programs that operate.
+It is common to conduct testing by using a testing framework supported by various frameworks.
+It is desirable that the test code be managed in the same repository as the product code, incorporated in the CI environment and continuously executed automatically.
+The continued execution of automated tests can be a great help in expanding and refactoring.
+
+Also, as compared with the correction cost of bugs detected at the subsequent test level, if the minor bugs can be eliminated during the unit testing, since the correction cost in the unit test is lower, in subsequent tests, the correspondence of specification bugs There is also an advantage that you can focus on only.
+
+3.1 Unit Test Pattern
+Below is a pattern to effectively unit test.
+Reference: xUnit Patterns.com
+
+Automated test
+Make the test ready to run at any time
+Stable test
+It is undesirable that the results are not constant for each test run, and need to be corrected
+Test as document
+Test case is the most accurate document and can be read as specification
+Localization of the problem
+Describe the test in small units to make it easier to identify the problem when the test fails
+Clear test
+A test code with low readability is low in maintainability and affects the quality of the test, so describe it simple and easy to understand
+Independent test * Each test is not dependent on execution order
+Independent tests are easy to add and change
+Independent testing facilitates distributed execution
+3.2 Viewpoint of unit test
+3.2.1 About white box test and black box test
+White box test is a code viewpoint test
+Black box test is a behavioral test
+Even if the coverage rate is high, if there is an error in behavior it is a bug
+Even though we do not care about the coverage and test it randomly, it is difficult to find a code that I have not tested
+Note that it is not enough to go only one way
+3.2.2 White box test
+What is the white box test?
+Test to find bugs by executing minutes, branches, conditions, etc. in code
+Every sentence, branch, condition must be executed once
+Coverage rate (coverage rate)
+The percentage of statements, branches, conditions executed in the test
+3.2.2.1 Classification of indicators of white box test
+3.2.2.1.1 Statement coverage (covered by command) / C0
+Percentage of statements executed at least once among all statements (instructions, statements) in the source code
+3.2.2.1.2 Branch Coverage (Branch Coverage) / C1
+Percentage of branches that were tested at least once among all branches (branches) in the source code
+It is necessary to execute both when the condition is satisfied and when it is not taken
+3.2.2.1.3 Condition Coverage (Conditional Coverage) / C2
+Percentage at which both conditions of establishment and failure have been executed for the condition set in the branch
+When a plurality of conditions are set in the branch, whether execution is executed for each condition is checked
