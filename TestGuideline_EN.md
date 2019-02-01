@@ -271,9 +271,9 @@ Assuming actual operation, confirm whether the following points have been follow
 
 * Responding to events
   * In certain events (such as day of Smart Pass), changes in UI and conductors may occur, and loading methods and locations may differ significantly from normal times. In such a case, create a separate scenario that takes the following into account and test it
-    * Variations in page capacity, such as number of images and image size
-    * Dynamic module that becomes effective only at event
-    * Difference in amount of data to be referenced, data type
+    * Variations in page capacity, such as number of images and image size
+    * Dynamic module that becomes effective only at event
+    * Difference in amount of data to be referenced, data type
 
 ### 4.4 Test environment creation
 
@@ -281,11 +281,13 @@ Being in an environment assuming actual operation
 
 * Server resource
   * Consider differences in performance between test resources and commercial(production) resources, such as CPU and memory etc.
+
 * Cache mechanism
   * About Cache mechanism dependent on HW, configure it in the same structure with commercial
 * Replication
   * Consider resources that run in parallel
     * Replication, write delay, etc.
+
 * Database
   * Test data amount is considered with operation in commercial environment
   * Make the environment nearby the commercial environment as much as possible.
