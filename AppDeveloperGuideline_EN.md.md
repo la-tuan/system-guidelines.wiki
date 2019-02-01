@@ -1,5 +1,5 @@
 ## 1.First of all
-In this guideline, guidelines on application development in mediba are divided into the following major items, and each sets it.
+In this guideline, guidelines on application development in mediba are divided  into the following major items, and regulated.
 
 * How to make general application
 * Server side application (API)
@@ -16,19 +16,19 @@ Since very useful information is stated, developers should always read them rega
 
 
 ## 2. Common precautions on programming
-- Is there any incomplete initialization timing and variable initialization
-  > If the previous request content does not initialize the variable and remains dragged etc.
+- Is there any incomplete variable initialization and initialization timing.
+  > If the previous request content does not initialize the variable and deliver　that etc.
 
-- Watch out for functions that process one by one in loop processing
+- Careful of functions that process one by one in loop processing
   > Destination, subject, body, etc. in mail sending function
 - No hard coding that is environment dependent
-  > To make things that are environment dependent are to be defined in config
+  > Items that are environment dependent are to be defined in config
 
-- Do not divert data items and variables for purposes different from the original purpose
-- When doing a logged-in judgment of auID, it does not judge by the existence of VTKT in cookie, it is confirmed authentication to coDeisy using the value of VTKT of cookie
-- Is the test code prepared with the source code as well?
-- When repairing or deleting an existing logic, be careful of the degrease of parts other than this refurbished part
-  > When logic is complex and collateral by desk verification is difficult, it is necessary to fold the normal case of the existing function as a test case
+- Do not divert(re-use) data items and variables for purposes different from the original purpose
+- When doing a logged-in judgment of auID, don't judge by the existence of VTKT in cookie, confirm authentication to coDeisy by using the value of VTKT of cookie
+- Test code prepared with the source code as well
+- When repairing or deleting an existing logic, be careful of the degrease of parts other than this modified part
+  > When logic is complex and collateral by desk verification is difficult, it is necessary to include the normal case of the existing function as a test case
 
 - If the nest becomes deep, consider functionalization
 - Make the variable name as meaningful as possible, and do not use temporary variables with meaningless names as much as possible
@@ -43,7 +43,7 @@ Since very useful information is stated, developers should always read them rega
 ### 3.1 User management
 
 - When handling personal information and settlement processing, be sure to communicate by SSL
-- When using SSL, implement it so as not to use both HTTP and HTTPS to acquire resources in the application
+- When using SSL, implement not to use both HTTP and HTTPS to acquire resources in the application (=using HTTPS)
 
 #### 3.1.1 Registration
 - Create screen transitions that will agree to the privacy policy
@@ -51,10 +51,10 @@ Since very useful information is stated, developers should always read them rega
 - Password uses one-way hash
  > Use Salt in calculating hash and implement it so that it has a different value even with the same password
 - Hash function for password creation recommends * bcrypt *
-- For mechanical account creation and access by means of bots, etc., implement countermeasures such as CAPTCHA according to the nature of the service
+- For mechanical account creation and access by means of bots, etc., implement countermeasures such as CAPTCHA according to the characteristic of the service
 
 #### 3.1.2 Delete
-- In the case of logical deletion, following the privacy policy, proper deletion (masking of unnecessary information, deletion of attribute information, etc.)
+- In the case of logical deletion, following the privacy policy, delete properly (masking of unnecessary information, deletion of attribute information, etc.)
 
 #### 3.1.3 Login
 - It is recommended to implement countermeasures such as account locking in principle for multiple login attempts for the same ID (rough estimate 5 or more)
@@ -67,8 +67,8 @@ Since very useful information is stated, developers should always read them rega
 ### 3.3 Treatment related to billing
 
 #### 3.3.1 Settlement
-- au service is to use au simple settlement as a rule
-  > * au The simple settlement will be defined as necessary *
+- au service is to use "au simple settlement"(au kantan kessai) as a rule
+  > * Other settlement than "au kantan kessai" will be defined as necessary *
 
 #### 3.3.2 Credit card
 - As a general rule mediba does not keep card number
@@ -81,9 +81,9 @@ Since very useful information is stated, developers should always read them rega
   > Or, only those who are permitted to connect can connect with a specific terminal
 - Only released with approval by the quality control department
   > Get approval for all development-related reviews
-- Personal information and settlement information should be managed in a separate database from contents and the like
+- Personal information and settlement information should be managed in a separate database from contents
 
-### Handling 3.4 points
+### 3.4 Handling points
 - Since there are multiple states such as provisional grant, definite grant, cancellation, etc., design should be made considering that point processing according to the state is executed
 - Points have currency value, so ensure security equivalent to billing system
 
@@ -124,9 +124,9 @@ Cookie management is performed for each service (or for each domain), and care s
   - Concerning the use of cookies in auone.jp and auone.jp subdomains, check with KDDI as necessary
   - When Expire and Max-age are set, Max-age takes precedence
 
-### 3.9 Treatment of tags
+### 3.9 Handling of tags
 
-Since the following tags may cause unintended behavior, it is necessary to manage and understand the scope of influence.
+Since the following tags may cause unintended behavior, it is necessary to manage and understand the scope of impact.
 
 - Ad tag
 - Measurement tag
@@ -163,25 +163,21 @@ Items you would like to keep in mind when developing API (mainly RESTFul) are de
   - keyPrefix: Fixed project (excluding cases where hash is required such as restriction of maximum character string length (trade-off with merit of hash))
 
 ### 4.4 Safe Debugging Method
-As a premise:
-- Debug code does not work in commercial environment
+As a premise, there are conventions as below:
+- Do not use debug codein commercial environment
 - Comments that are not suitable for commercial environments such as unnecessary debugging codes and comments have been deleted
 
-There is a convention.
-
-For safe debugging,
+For safe debugging, please
 - Use the program standard log level or prepare a function dedicated to the debug log and set a flag judgment function similar to the log level
 - Select the contents of the log to be output according to the log level
 - Make the log level itself dependent on the httpd environment variable
 
-Please.
-
-### 4.5 Maintaining Availability
-- Designing to assume that APIs are operated on multiple units
+### 4.5 Availability maintenance
+- Designing to assume that APIs are operated on multiple servers
   - Do not write shared data to local disk
 
 ### 4.6 About log output by API
-- Suppose AWS, specify the server name, time stamp etc in the log
+- Specify the server name, time stamp etc in the log on supposing with AWS
 - Isolate the log level in the operation phase and do not output the debug log in the production environment
 
 ### 4.7 Redirector function
@@ -194,7 +190,7 @@ Please.
 ## 5. Front-end application development
 The items you want to keep in mind when developing front ends such as HTML, Ajax, Single Page Application, etc. are described below.
 
-### 5.1 Handling of user input values ​​and response values ​​from the DB
+### 5.1 Handling of user input values ​​and response values ​​from DB
 - Manipulating values ​​via DOM must always be sanitized using a text function etc., on the premise that an illegal character string is included
 - When outputting return values ​​from API and DB, always escape and sanitize as XSS measures
 
@@ -207,10 +203,10 @@ The items you want to keep in mind when developing front ends such as HTML, Ajax
 - Do not use JSONP as a rule
   - When it is necessary to use it by all means review and confirm the safety of the program source and implement it so that sensitive information is not included in the information in the file accessed via JSONP
 
-### 5.4 Javascript created by others
+### 5.4 Javascript created by others (third party)
 - If you need to load Javascript created by others for advertisement display etc., please allow Javascript only from trusted sources
 - Static Javascript source file is preferable, but if it is not so, check it using HTTP transaction etc. so that it is not read from the site which Javascript does not understand
-- obfuscated external Javascript is to refuse as a security reason
+- Obfuscated external Javascript is to refuse as a security reason
 
 ## 6. Smartphone application development
 
@@ -219,8 +215,8 @@ The items you want to keep in mind when developing front ends such as HTML, Ajax
   - In rare cases, the device itself may have password generation function, but do not use it because entropy is suspicious
   - Biometric authentication other than fingerprint authentication provided by iOS is not yet a reliable technology and should not be used
 - When storing passwords in memory, be sure to erase them from memory after use is over
-- If the service to be provided deals with very sensitive information such as charges and so on, introduce multifactor authentication
-- When device authentication is required, do not use UID or MAC address, generate device token when installing or registering account?
+- If the service to be provided deals with very sensitive information such as charges and so on, introduce multi-factor authentication
+- When device authentication is required, do not use UID or MAC address, generate device token when installing or registering account.
   - The generation method shall be hash (random key + OS version + current date and time + package file name), etc., completely uniquely so that a similar hash value is not calculated on another device
   - This device token can be used as session ID and encryption key
 - If you make a mistake in the password, you intend to generate a Delay of about 2 seconds and lock out by about 10 attempts
@@ -229,11 +225,11 @@ The items you want to keep in mind when developing front ends such as HTML, Ajax
 
 ### 6.2 Reverse engineering measures
 - Abstraction as a static C library
-- obfuscating the entire code using paid or open source tools
+- Obfuscating the entire code using paid or open source tools
 - Make sure that the debugger is not attached to the process
   - Example) android: debuggable = "false"
 - On Android, logging written before reboot is readable by any application, so you should turn off logging
-- For iOS 4.3 and Android 4.0 or less, you can exclude subjects because memory contents can be dumped
+- iOS 4.3 and Android 4.0 or less are excluded from targets because memory contents can be dumped
 
 ### 6.3 Communication
 - Designing applications under the premise that lines and WiFi provided by ISP are not secure
