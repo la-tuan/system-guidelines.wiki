@@ -256,13 +256,14 @@ Assuming actual operation, confirm whether the following points have been follow
   * A scenario assuming the load situation on each resource and module is prepared and the following items are included as confirmation items
     * Cache design
       * Cache hit ratio, cache type (page, memory, query, CDN)
+
     * Consideration of parallel resources, number of DB connections
   
   * The part to be measured in one scenario are clarified ( Don't test on server stand alone)
     * Cache mechanism
-    * Web server
-    * DB
-    * Other (KVS, etc.)
+    * Web server
+    * DB
+    * Other (KVS, etc.)
 
 * The cases of load increasing etc are considering 
   * Momentary load increase due to burst traffic etc.
@@ -270,10 +271,10 @@ Assuming actual operation, confirm whether the following points have been follow
   * Load rise speed, trend
 
 * Responding to events
-  * In certain events (such as day of Smart Pass), changes in UI and conductors may occur, and loading methods and locations may differ significantly from normal times. In such a case, create a separate scenario that takes the following into account and test it
-    * Variations in page capacity, such as number of images and image size
-    * Dynamic module that becomes effective only at event
-    * Difference in amount of data to be referenced, data type
+  * In certain events (such as day of Smart Pass), changes in UI and conductors may occur, and loading methods and locations may differ significantly from normal times. In such a case, create a separate scenario that takes the following into account and test it.
+    * Variations in page capacity, such as number of images and image size.
+    * Dynamic module that becomes effective only at event.
+    * Difference in amount of data to be referenced, data type.
 
 ### 4.4 Test environment creation
 
@@ -299,7 +300,7 @@ Being in an environment assuming actual operation
 
 ## 5. Vulnerability test
 
-We will conduct vulnerability testing according to importance.
+We will conduct vulnerability testing according to importance level.
 
 ### 5.1 Application vulnerability diagnosis
 
@@ -309,47 +310,47 @@ We will conduct vulnerability testing according to importance.
         https://www.ipa.go.jp/security/vuln/websecurity.html
 
 
-## 6. Bonding test
+## 6. Integration test
 
-In the join test, we check the interfaces of the functions that are related to each other, and verify that they work properly as a combined system as a whole.
+In the integration test, we check the interfaces of the functions that are related to each other, and verify that they work properly as a combined system as a whole.
 
 ### 6.1 Preparing to conduct the test
 
 * Detailed design specification of each function is clear, there is no uncertain point
 * Unit test of all programs has been completed
-* If there is cooperation with other systems, you have to decide whether to perform the test in conjunction with the coupling test
-   * When testing in cooperation with other systems, you should check the communication
+* If there is cooperation with other systems, you have to decide whether to perform the test in conjunction with the integration test
+   * When testing in cooperation with other systems, you should check the mutual communication beforehand
    * If you do not test in cooperation with other systems, alternative stubs and drivers are provided
 
 ### 6.2 Test design, perspective
 
-* The case to be carried out by the coupling test is created based on the design flow such as business flow, screen specification, batch specification etc. from the viewpoint described below.
+* The case to be carried out by the integration test is created based on the design flow such as business flow, screen specification, batch specification etc. from the viewpoint described below.
 * The assumption result described in the case must be consistent with the content described in each design document.
-* The created test case is reviewed by the development team and it is necessary to confirm that the case is not valid and insufficient.
+* The created test case is reviewed by the development team and it is necessary to confirm that the case is valid and not insufficient.
 
-### 6.3 Verification point of view
+### 6.3 Confirmation perspectives
 
 * Confirm the flow of a series of functions such as management screen, front, batch, API etc. for related functions
-  Example) Registration at the management screen ~ Register contents to the front at the front - Link at the front - Display at the front - Registration from the front - Process registration contents in batch
+  Example) Registration at the management screen ~ Link registered contents to the front by API ~ Display at the front ~ Registration from the front ~ Process registration contents in batch
 * From the business flow, the combination pattern of the flow must be covered
 * Confirm the consistency of the contents with the screen information and the consistency of layout and operability etc.
-  However, the confirmation of each layout of the front desk is subject to comprehensive test
-* Inspection of variations of input and output of each function and variations of data are all covered
-* When error occurs in the flow of a series of functions (DB down, server connection unavailability etc.), make sure that error handling is correct
-* For batches, consider batched abnormal termination → confirm lirer
-* When there is cooperation with other systems, normal and abnormal data patterns of transmitted and received data are exhaustively confirmed
+  However, the confirmation of front layout on each device model is subject of comprehensive test.
+* Inspection of variations of input and output of each function and variations of data are all covered.
+* When error occurs in the flow of a series of functions (DB down, server connection unavailability etc.), make sure that error handling is correct.
+* For batches, consider failure cases of batch abnormal termination → re-run.
+* When there is cooperation with other systems, normal and abnormal data patterns of transmitted and received data confirmation are covered.
 * Confirmation when linkage with other system fails (can not receive file, can not connect)
 
 ### 6.4 Test execution
 
-* Perform it according to the created test case
-* Cooperate with the development staff on the contents of the fault, the event generation procedure, and the assumed result
+* Conduct testing base on created test cases.
+* Report the failure contents, the event generation procedure, and the assumed result to development staffs.
 
-### 6.5 Test end condition
+### 6.5 Test completion condition
 
-* Digestion of all test cases has been completed
-* Correction of the detected fault has been completed and it has been completed until the retest
-* If there is a case that can not be digested or if you do not cope with the correction of the found problem, explain to the responsible person and get approval
+* Digestion of all test cases has been completed.
+* Correction of the detected fault has been completed and it has been completed until the retest.
+* If there is a case that can not be digested or if you do not cope with the correction of the found problem, explain to the responsible person and get approval.
 
 ## 7. Overall test
 
