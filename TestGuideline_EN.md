@@ -296,3 +296,150 @@ Being in an environment assuming actual operation
     * Number
     * Capacity per file
     * Overall capacity
+
+## 5. Vulnerability test
+
+We will conduct vulnerability testing according to importance.
+
+### 5.1 Application vulnerability diagnosis
+
+* For newly constructed projects and large-scale renovation development projects that receive "System Building Preliminary Questionnaire (SOC Diagnosis)" from KDDI Corporation, be diagnosed by a company specialized in external security diagnosis before release.
+   * The criteria for selection of a company specialized in external security diagnosis shall be the company that conducts diagnosis by tools and manuals based on the following diagnostic criteria.
+      * Ministry of Economy, Trade and Industry Standard IPA Standards How to make a safe website
+        https://www.ipa.go.jp/security/vuln/websecurity.html
+
+
+## 6. Bonding test
+
+In the join test, we check the interfaces of the functions that are related to each other, and verify that they work properly as a combined system as a whole.
+
+### 6.1 Preparing to conduct the test
+
+* Detailed design specification of each function is clear, there is no uncertain point
+* Unit test of all programs has been completed
+* If there is cooperation with other systems, you have to decide whether to perform the test in conjunction with the coupling test
+   * When testing in cooperation with other systems, you should check the communication
+   * If you do not test in cooperation with other systems, alternative stubs and drivers are provided
+
+### 6.2 Test design, perspective
+
+* The case to be carried out by the coupling test is created based on the design flow such as business flow, screen specification, batch specification etc. from the viewpoint described below.
+* The assumption result described in the case must be consistent with the content described in each design document.
+* The created test case is reviewed by the development team and it is necessary to confirm that the case is not valid and insufficient.
+
+### 6.3 Verification point of view
+
+* Confirm the flow of a series of functions such as management screen, front, batch, API etc. for related functions
+  Example) Registration at the management screen ~ Register contents to the front at the front - Link at the front - Display at the front - Registration from the front - Process registration contents in batch
+* From the business flow, the combination pattern of the flow must be covered
+* Confirm the consistency of the contents with the screen information and the consistency of layout and operability etc.
+  However, the confirmation of each layout of the front desk is subject to comprehensive test
+* Inspection of variations of input and output of each function and variations of data are all covered
+* When error occurs in the flow of a series of functions (DB down, server connection unavailability etc.), make sure that error handling is correct
+* For batches, consider batched abnormal termination → confirm lirer
+* When there is cooperation with other systems, normal and abnormal data patterns of transmitted and received data are exhaustively confirmed
+* Confirmation when linkage with other system fails (can not receive file, can not connect)
+
+### 6.4 Test execution
+
+* Perform it according to the created test case
+* Cooperate with the development staff on the contents of the fault, the event generation procedure, and the assumed result
+
+### 6.5 Test end condition
+
+* Digestion of all test cases has been completed
+* Correction of the detected fault has been completed and it has been completed until the retest
+* If there is a case that can not be digested or if you do not cope with the correction of the found problem, explain to the responsible person and get approval
+
+## 7. Overall test
+
+### 7.1 Preparation for test implementation
+
+* The contents of development or the extent affected by development (hereinafter: development content) has been disclosed to stakeholders, and agreement has been obtained.
+* It is a schedule that can be carried out.
+* Standards for schedule change are defined.
+* The development content has been clarified.
+* The scope to conduct the test has been clarified.
+* The circumstances under which the test is carried out have been clarified.
+* It is clarified how the detected failure is reported.
+* Standards for schedule change are defined.
+* Sharing and acceptance of renovated development content to stakeholders.
+* Criteria for ending is established.
+* When the creator is absent, another developer is allowed to implement similar contents.
+* When personal information is included in development content,
+
+### 7.2 Analysis and design
+
+* Analysis and design work will clarify the purpose of the test, the scope and decide the contents of the test according to the purpose.
+* Determine the order of priority to carry out tests based on conditions such as specifications, operation, structure and composition.
+* Review the planned test cases and check if they are in line with the development content, and that there is no excess or deficiency.
+* Confirm the test data necessary for carrying out the test.
+* Check necessary tools and environment.
+* Plan a concrete test execution content from an abstract test scope.
+* Establish criteria to end the test
+* Obtain compliance with stakeholders on the content of analysis and design that you have created.
+* Items to decide below
+   * Stakeholders: XXX service, person in charge: YYY
+   * Selection method of target terminal: All terminals · About 80% of terminals with high share of usage · Only specified terminals, etc.
+   * Supported OS / Non-OS: Android
+   * Corresponding terminal / non-compliant terminal: Jr terminal, specialized terminal, unsupported
+   * Range of operation guaranteed:
+   * Browser type: Chrome 5X or higher, Safari, Webview
+   * Environment: STG can connect only wifi
+   * IP connection: Restricted
+   * Report on trouble discovery: backlog
+
+### 7.3 Implementation and execution
+
+* Specify the required test cases with priorities (execution order, test procedure, etc.) as scripts, prepare the test environment and execute.
+* Create test environment and test data based on the execution procedure and confirm that it is prepared correctly.
+* Record the execution result and compare the expected result.
+* When a problem is confirmed, check if reproducibility can be taken, and report and report ticket as a bug.
+
+### 7.4 Termination work
+
+* Compare with the predetermined termination criteria and decide whether the test contents carried out sufficiently or additional test is necessary.
+* Compare the test result with the predefined termination criteria and confirm that there is no problem.
+* Share the knowledge together for the next release, test implementation, and future projects.
+
+## 8. Fault and monitoring test
+
+In case of failure, we verify that the system operates as expected, that no unintentional operation occurs.
+If the failure recovery method has already been decided, check that the response and recovery method at the time of failure is correct and there is no leakage.
+The test may include error detection at the occurrence of a failure and confirmation of backup / recovery.
+Evaluate the test results and reflect them in the disaster recovery procedure and operational design.
+
+### 8.1 About test contents
+
+Test contents are created based on test basis such as SLA and failure recovery manual.
+When trouble occurs, confirm that service can be continued according to SLA.
+It is desirable to consider the contents of confirmation assuming user influence under the situation where each server is down and performance degradation in the system configuration.
+Therefore, consider the influence on end users, business users who perform trafficking work, etc., and check whether appropriate display and correspondence are done.
+Also, consider the user's influence when recovering at the time of failure recovery and consider the contents of confirmation.
+Consider the test content considering the influence on the system caused by the failure.
+
+Below is an example of the test contents.
+
+* Test for failure detection
+  * Hardware various threshold values
+  * Middleware, server various threshold values
+* Testing behavior when server fails
+  * KVS falls
+  * If the API server fails
+  * DB server fails
+  * Batch fell
+  * In case the opposing party fell
+* Testing behavior when server performance degrades
+  * When performance of KVS deteriorates
+  * When the performance of the API server deteriorates
+  * When the performance of the DB server deteriorates
+  * When performance of batch processing deteriorates
+  * When the performance of the opposing party deteriorates
+* Confirmation point (assuming user behavior at restoration)
+  * Entire screen
+    * Error page
+    * Sorry Page
+    * Maintenance page
+  * Screen part (within frame, image, etc.)
+    * Error
+    * Filler
