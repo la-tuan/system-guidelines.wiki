@@ -23,7 +23,7 @@ The master test plan is a document prescribed in IEEE 829-2008 which is the stan
 Define the overview of what kind of tests will be performed on the target service and target system.
 ### 2.2.2 Test purpose
 Define the test execution purpose.
-Define for each test type such as function test, performance test, load test, security test for test level such as unit test, combination test, comprehensive test.
+Define for each test type such as function test, performance test, load test, security test for test level such as unit test, combination test, System Test.
 ### 2.2.3 Target system and test scope
 Define the test target system and the test scope for each test level.
 ### 2.2.4 Test schedule
@@ -41,7 +41,7 @@ Items to be mainly aware of in test execution are described below.
 
 ### 2.3.1 About test level
 * Define the test level to be performed depending on development scale, importance level, difficulty level, purpose of service, etc. and details to be executed at each test level.
-* Test level refers to the stage of test work to systematically manage in a development project, such as unit test, join test, and comprehensive test.
+* Test level refers to the stage of test work to systematically manage in a development project, such as unit test, join test, and System Test.
 * In mediba, projects that satisfy the following conditions are handled as development projects with high importance and difficulty level. Let's run the test level on multiple levels.
 
     * New construction service, system
@@ -63,11 +63,11 @@ Items to be mainly aware of in test execution are described below.
 | ------------- | ------------------------------------------------- | --------------------------- |
 | Unit Test | Development Engineer | Development Environment |
 | Integration Test | Development Engineer / Quality Control Officer | Development Environment / Staging Environment |
-| Comprehensive Test | Service Representative / Quality Control Officer | Staging Environment / Commercial Environment |
+| System Test | Service Representative / Quality Control Officer | Staging Environment / Commercial Environment |
 
 * The conditions under which tests are divided into each test level are as follows. (Under consideration of detailed image condition below)
 
-| Development system | KDDI service grade | Personal information handling | Settlement · Charging · Point related function | Development scope | Unit test implementation | Integration test implementation | Comprehensive test implementation |
+| Development system | KDDI service grade | Personal information handling | Settlement · Charging · Point related function | Development scope | Unit test implementation | Integration test implementation | System Test implementation |
 | ------------ | ------------------------ | -------------------- | ---------------------------------- | -------------------- | ---------------- | ---------------- | ---------------- |
 | au service | carrier grade | yes | yes | new | ○ | ○ | ○ |
 | au service | carrier grade | yes | yes | added / repaired | ○ | ○ | ○ |
@@ -334,7 +334,7 @@ In the integration test, we check the interfaces of the functions that are relat
   Example) Registration at the management screen ~ Link registered contents to the front by API ~ Display at the front ~ Registration from the front ~ Process registration contents in batch
 * From the business flow, the combination pattern of the flow must be covered
 * Confirm the consistency of the contents with the screen information and the consistency of layout and operability etc.
-  However, the confirmation of front layout on each device model is subject of comprehensive test.
+  However, the confirmation of front layout on each device model is subject of System Test.
 * Inspection of variations of input and output of each function and variations of data are all covered.
 * When error occurs in the flow of a series of functions (DB down, server connection unavailability etc.), make sure that error handling is correct.
 * For batches, consider failure cases of batch abnormal termination → re-run.
