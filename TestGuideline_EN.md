@@ -44,22 +44,23 @@ Items to be mainly aware of in test execution are described below.
 * Test level refers to the stage of test work to systematically manage in a development project, such as unit test, join test, and comprehensive test.
 * In mediba, projects that satisfy the following conditions are handled as development projects with high importance and difficulty level. Let's run the test level on multiple levels.
 
- * New construction service, system
- * Large scale renewal
- * Project that dealt with acquisition / display of personal information
- * New development and reconstruction related to point function
- * New development/modification related to billing function
- * Projects with high SLA standards (Life Media, KDDI Service, etc.)
- * Business requirements and operational requirements are complicated and the difficulty level of the overall requirement is high
- * New and existing development deal with Advertisement 
- * A case using a new design method at the front end
- * Project having concern about display depending on device model
+    * New construction service, system
+    * Large scale renewal
+    * Project that dealt with acquisition / display of personal information
+    * New development and reconstruction related to point function
+    * New development/modification related to billing function
+    * Projects with high SLA standards (Life Media, KDDI Service, etc.)
+    * Business requirements and operational requirements are complicated and the difficulty level of the overall requirement is high
+    * New and existing development deal with Advertisement 
+    * A case using a new design method at the front end
+    * Project having concern about display depending on device model
 
 
+* Below is a list of test levels and corresponding executing personnel and testing environment.
+    * In principle, the executing staff will be responsible for the relevant test level.
 
-Below is a list of test levels and corresponding executing personnel and testing environment.
-
-In principle, the executing staff will be responsible for the relevant test level.
-***
-
-***
+| Test level | Implementation responsibility | Test environment |
+| ------------- | ------------------------------------------------- | --------------------------- |
+| Unit Test | Development Engineer | Development Environment |
+| Integration Test | Development Engineer / Quality Control Officer | Development Environment / Staging Environment |
+| Comprehensive Test | Service Representative / Quality Control Officer | Staging Environment / Commercial Environment |
