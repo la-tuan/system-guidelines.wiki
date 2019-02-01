@@ -133,3 +133,41 @@ It is necessary to execute both when the condition is satisfied and when it is n
 ##### 3.2.2.1.3 Condition Coverage (Conditional Coverage) / C2
 Percentage at which both conditions of　success  and failure have been executed for the condition set in the branch.
 When a plurality of conditions are set in the branch, whether execution for each condition is checked.
+
+3.2.2.2 Concept of various coverage
+```
+public function myFunction ($ type)
+{
+if ($ type == 'A' || $ type == 'B') {
+echo "Process 1";
+} else {
+echo "Process 2";
+}
+
+if ($ type == 'C') {
+echo "Process 3";
+}
+}
+```
+
+* Statement coverage (coverage of instructions) / C0
+  * The test case consists of the following two coverage ratios of 100%
+    * $ type == "A" TRUE (process 1)
+    * $ type == "C" TRUE (process 2)
+* Branch coverage (branching coverage) / C1
+  * The test case consists of the following 4 coverage rates 100% (2 * 2 = 4 ways)
+    * $ type == "A" or $ type == "B" TRUE, $ type == "C" TRUE (invalid)
+    * $ type == "A" or $ type == "B" TRUE, $ type == "C" FALSE
+    * $ type == "A" or $ type == "B" FALSE, $ type == "C" TRUE
+    * $ type == "A" or $ type == "B" FALSE, $ type == "C" FALSE
+* Condition coverage (coverage coverage) / C2
+  * The test case has the following 8 coverage ratios of 100%
+  * Disassemble the first condition and capture it as three branches (2 ^ 3 = 8 ways)
+    * $ type == "A" TRUE, $ type == "B" TRUE, $ type == "C" TRUE (invalid)
+    * $ type == "A" TRUE, $ type == "B" TRUE, $ type == "C" FALSE (invalid)
+    * $ type == "A" TRUE, $ type == "B" FALSE, $ type == "C" TRUE (invalid)
+    * $ type == "A" TRUE, $ type == "B" FALSE, $ type == "C" FALSE
+    * $ type == "A" FALSE, $ type == "B" TRUE, $ type == "C" TRUE (invalid)
+    * $ type == "A" FALSE, $ type == "B" TRUE, $ type == "C" FALSE
+    * $ type == "A" FALSE, $ type == "B" FALSE, $ type == "C" TRUE
+    * $ type == "A" FALSE, $ type == "B" FALSE, $ type == "C" FALSE
