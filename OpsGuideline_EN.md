@@ -26,62 +26,59 @@ It applies to operations related to system operation and maintenance work.
 ## 2. Requirements for configuration management and maintenance
 ### 2.1. Account Management
 Account management of the server taking security into account,
-* Do not share accounts with 1 person as 1 account
+* 1 person as 1 account. Do not share accounts with others.
 * Delete unused accounts immediately (such as retirees)
 * Change passwords on a regular basis
 * Grant only necessary authority
 * Account management by the operation / maintenance department
-* Issue accounts should be centrally managed
-* Keep account of execution of batch processing documented and keep it
+* Issued accounts should be centrally managed
+* Batch execution accounts should be documented and keep it
 
 ### 2.2. Server Maintenance
 
 #### 2.2.1. Monitoring
-To make fault finding early and make appropriate fault response possible
-* Make the following monitoring so that failure detection can be performed
- - Server, NW equipment System status (ping, health check, resource usage etc)
- - Process operation status
- - With or without batch success
- - Various logs
+To Find system failure early and make appropriate fault processing as soon as possible
+* Make the following monitoring so that failure detection can be conducted
+    - Server, NW equipment system status (ping, health check, resource usage etc)
+    - Process operation status
+    - Batch success status
+    - Each kind of logs
 * If an item to be monitored goes down, issue an alert
 * Determining the message for failure
 
 #### 2.2.2. Backup
 Back up the data necessary for system restoration and investigation at the time of failure to prevent data loss.
-* Scrutinize data to be backed up necessary for failure and survey
- * Disaster recovery
-   * Database
-   * Information file
-   * setting file
-   * Source code
- * Research
-   * access log
-   * Operation log
+* Scrutinize data need to be backed up for failure recovery and investigate
+* Failure recovery
+    - Database
+    - Information file
+    - Setting file
+    - Source code
+* Research
+    - Access log
+    - Operation log
  * Other
-   * Documents, etc.
+    - Documents, etc.
 * Determining the backup method depending on the characteristics of the data
- * Time
-   * real time
-   * Stationary (hour, day, week, etc.)
- * Scheme
-   * All data, difference etc.
-* Determining the retention period of data according to the characteristics of the system
+    - Time: real time, or stationary (hour, day, week, etc.)
+    - Method: All data, difference etc.
+* Determining the data storing period according to the characteristics of the system
 * Determining the presence or absence of backup depending on the characteristics of the system
 * Do not keep the storage location with the backup source
-* Consider also the trouble correspondence of the storage destination
+* Consider also the failure correspondence of the storage location
 * Review backup policies
 
 
 #### 2.2.3. Log
-Be sure to manage various logs. Compliance with [guidelines] (https://github.com/mediba-system/system-guidelines/blob/master/AppLogGuideline.md).
+Be sure to manage each kind of logs. Compliance with [guidelines] (https://github.com/mediba-system/system-guidelines/blob/master/AppLogGuideline.md).
 
 #### 2.2.4. SLA
-Consider introducing a service level agreement (SLA) in order to clarify responsibility sharing of operation and maintenance work in the case of outsourced services and players in various ways
+In the case of having various outsourced services and players, consider using a Service Level Agreement (SLA) in order to clarify responsibility of operation and maintenance work 
 * When concluding SLA, confirm that necessary items are listed
- * SLA items are appropriate
-   * Server utilization rate
-   * Application utilization rate
-   * Reference response time achievement rate etc.
+* SLA items are appropriate
+    - Server operating ratio
+    - Application operating ratio
+    - Standard response time achievement ratio etc.
  * Check on SLA on monthly basis
  * Consider improvement of breach of SLA
 
