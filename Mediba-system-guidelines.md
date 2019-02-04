@@ -1,55 +1,30 @@
-# mediba System Guidelines
-
-<! - START doctoc generated TOC please keep comment here to allow auto update ->
-<! - DO NOT EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE ->
-
-
-- [How to walk through these guidelines] (%) E 3% 82% A 4% E 3% 83% E 3% 82% A 3% 82% A 3% E 3% 83% 89% E 3% 83% A 3% % B 3% E 3% 81% AE% E 6% AD% A 9% E 3% 81% 8 D% E 6% 96% B 9)
-- [Introduction] (#% E 3% 81% AF% E 3% 81% 98% E 3% 82% 81% E 3% 81% AB)
-- [Items to consider before developing] (%% E 9% 96% 8 B% E 7% 99% B A% E 3% 81% 99% E 3% 82% 8 B% E 5% 89% 8 D% E 3% 81% AB% E 8% 80% 83% E 6% 85% AE% E 3% 81% 99% E 3% 82% 8 B% E 3% 81% B 9% E 3% 81% 8 D% E 4% BA% 8 B% E 9% A 0% 85)
-  - Compliance with the quality control process (% compliance with quality control process) (%% E5% 93% 81% E 8% B 3% AA% E 7% AE% A 1% E 7% 90% 86% E 3% 83% 97% E 3% 83% AD% E 3% % BB% E 3% 82% B 9% E 3% 81% AE% E 9% 81% B 5% E 5% AE% 88)
-  - [Function sharing] (#% E 6% A 9% 9 F% E 8% 83% BD% E 3% 81% AE% E 5% 85% B 1% E 6% 9 C% 89)
-  - [Performance requirements and architecture] (%% E 6% 80% A 7% E 8% 83% B D% E 8% A 6% 81% E 4% B B% B 6% E 3% 81% A 8% E 3% 82% A 2% E 3% 83% BC% E 3% 82% AD% E 3% 83% 86% E 3% 82% AF% E 3% 83% 81% E 3% 83% A 3)
-  - [Whether or not the transition requirement is acceptable] (Either% A 7% A 7% B B% E 8% A 1% 8 C% E 8% A 6% 81% E 4% B B% B 6% E 3% 81% AE% E 5% 8 F% AF% E 5% 90% A6)
-  - [Requirements for handling services] (83% BC% E 3% 83% B 3% 81% 86% E 3% 82% B 5% E 3% 82% 8 A% E 6% 89% B 8% 93% E 3% 82% B 9% E 3% 81% AE% E 8% A 6% 81% E 4% BB% B 6)
-  - [Source code management] (BC% E3% 83% 89% E3% 83% 9E% B3% E3% 82% B3% E3% 82% B3% E3% 82% B3% E3% 83% % E 3% 83% 8 D% E 3% 82% B 8% E 3% 83% A 1% E 3% 83% B 3% E 3% 83% 88)
-Matters to be observed on a daily basis (Elements to be observed on a daily basis) (8% E 6% 97% A 5% E 5% B 8% B 8% E 7% 9 A 84% E 3% 81% AB% E 6% B 3% A 8% 81% 99% E 3% 82% 8 B% E 4% BA% 8 B% E 9% A 0% 85)
-  - [Strength of password] (% of password) (B%% E3% 83% 91% E 3% 82% B 9% E 3% 83% AF% E 3% 83% BC% E 3% 83% 89% E 3% 81% AE% E 5% BC% B 7 % E 5% BA% A 6)
-  - [Applications to be used] (% of applications used) (A%) E 5% 88% A 9% E 7% 94% A 8% E 3% 81% 99% E 3% 82% 8 B% E 3% 82% A 2% E 3% 83% 97% E 3% 83% AA % E 3% 82% B 1% E 3% 83% BC% E 3% 82% B 7% E 3% 83% A 7% E 3% 83% B 3)
-  - [Other notes] (8%% E 3% 81% 9% E 3% 81% AE% E 4% BB% 96% E 6% B 3% A 8% E 6% 84% 8 F% E 4% BA% 8 B% E 9% A 0% 85 )
-- [To read before development] (% to be read before development) (% to be read before development) (%% E 9% 96% 8 B% E 7% 99% BA% E 5% 89% 8 D% E 3% 81% AB% E 8% AA% AD% E 3% 82% 80% E 3% 81% B 9% E 3% 81% 8 D% E 3% 82% 82% E 3% 81% AE)
-- [Business-specific guidelines] (3% E8% A5% E5% 88% A5% E3% 82% A% E3% 83% 89% E3% 83% A9 % E 3% 82% A 4% E 3% 83% B 3)
-
-<! - END doctoc generated TOC please keep comment here to allow auto update ->
-
 ## How to walk this guideline
 
-These guidelines are summarized with reference to IPA, OWASP, KDDI requirements (security checklist) and our quality checklist, and currently the contents of the guidelines are appropriate for developers to consider in application development I will.
+These guidelines are summarized with reference to IPA, OWASP, KDDI requirements (security checklist) and mediba's quality checklist, and the contents of the guidelines are appropriate for developers to consider in application development.
 Please apply these guidelines referring to the elements necessary for system development related to the characteristics of the system.
 
-- Since we are subject to development in line with these guidelines, we always read it all
-   - Check what is written and what kind of things to care
+- Since development in mediba is in line with these guidelines, it is necessary to read them all.
+   - Confirm what is written and what kind of things to care
    - Understand the knowledge gained from past cases at our company
    - Understand what IPA, OWASP, or KDDI must comply with
 - Check within the team as a development policy such as new development, large scale renovation
-   - In particular, handling personal information and security related principles follow the principle guidelines
+   - When handling with personal information and security related, it is necessary to follow the guidelines in principle
    - Use it as a check item to ensure that there is no missing consideration before designing or before releasing
-- As these guidelines update the contents as necessary, we always check the contents of updates
+- As these guidelines update the contents as necessary, always check the contents of updates
 
 ## Introduction
 
-We place great importance on the impact of our services on society, and the system that supports that service is the responsibility of those involved in the system to provide safe, high quality products.
-In this guideline, when we develop and operate the system, we will decide what we want you to understand and protect the people involved in the system.
-Even outside the items mentioned here, everyone involved in the system should constantly touch various information, improve the skills and abilities, and maintain quality.
+Our services play an importance roles on society, so providing systems that support these services with safe, high quality products is the responsibility of people involved in those systems.
+In this guideline, we describe contents what we want people involved in developing and operating our systems to understand and protect. Even outside the items mentioned here, everyone involved in the system should constantly touch various information, improve the skills and abilities, and maintain quality.
 
-# Matters to consider before developing
+## Matters to consider before developing
 
 ### Compliance with the quality control process
 
 The quality management process is established with knowledge gained from past failure cases.
-Please check each check item, review, approval.
+Please　observe each check item, review, approval.
 
-### Sharing Features
+### Functions　Sharing
 
 - To ensure that functions and screens to be provided do not cause recognition discrepancies among related parties
   - Write login availability, cache availability, URL, API endpoint etc
