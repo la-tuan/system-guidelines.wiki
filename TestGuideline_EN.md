@@ -151,7 +151,7 @@ echo "Process 3";
 ```
 
 * Statement coverage (coverage of instructions) / C0
-  * The test case consists of the following two coverage ratios of 100%
+  * The test case consists of the following two coverage ratios of 100%
     * $ type == "A" TRUE (process 1)
     * $ type == "C" TRUE (process 2)
 * Branch coverage (branching coverage) / C1
@@ -250,14 +250,13 @@ Assuming actual operation, confirm whether the following points have been follow
     * Get data by accessing a specific URL by Get
     * Data creation / update by Post / Put / Patch etc.
     * Data deletion by Delete
-    * Even if the frequency of use is low, those that are assumed to have a high specific load such as file DL and list display will be examined
+    * Even if the frequency of use is low, those that are assumed to have a high specific load such as file DL and list display will be examined
 
 * Places subject to load
   * A scenario assuming the load situation on each resource and module is prepared and the following items are included as confirmation items
     * Cache design
       * Cache hit ratio, cache type (page, memory, query, CDN)
-
-    * Consideration of parallel resources, number of DB connections
+    * Consideration of parallel resources, number of DB connections
   
   * The part to be measured in one scenario are clarified ( Don't test on server stand alone)
     * Cache mechanism
@@ -271,7 +270,7 @@ Assuming actual operation, confirm whether the following points have been follow
   * Load rise speed, trend
 
 * Responding to events
-  * In certain events (such as day of Smart Pass), changes in UI and conductors may occur, and loading methods and locations may differ significantly from normal times. In such a case, create a separate scenario that takes the following into account and test it.
+  * In certain events (such as day of Smart Pass), changes in UI and conductors may occur, and loading methods and locations may differ significantly from normal times. In such a case, create a separate scenario that takes the following into account and test it.
     * Variations in page capacity, such as number of images and image size.
     * Dynamic module that becomes effective only at event.
     * Difference in amount of data to be referenced, data type.
@@ -282,7 +281,6 @@ Being in an environment assuming actual operation
 
 * Server resource
   * Consider differences in performance between test resources and commercial(production) resources, such as CPU and memory etc.
-
 * Cache mechanism
   * About Cache mechanism dependent on HW, configure it in the same structure with commercial
 * Replication
@@ -290,8 +288,8 @@ Being in an environment assuming actual operation
     * Replication, write delay, etc.
 
 * Database
-  * Test data amount is considered with operation in commercial environment
-  * Make the environment nearby the commercial environment as much as possible.
+  * Test data amount is considered with operation in commercial environment
+  * Make the environment nearby the commercial environment as much as possible.
     * Data type (file, text etc)
     * Data length
     * Number
@@ -305,8 +303,8 @@ We will conduct vulnerability testing according to importance level.
 ### 5.1 Application vulnerability diagnosis
 
 * For newly constructed projects and large-scale renovation development projects that receive "System Building Preliminary Questionnaire (SOC Diagnosis)" from KDDI Corporation, be diagnosed by a company specialized in external security diagnosis before release.
-   * The criteria for selection of a company specialized in external security diagnosis shall be the company that conducts diagnosis by tools and manuals based on the following diagnostic criteria.
-      * Ministry of Economy, Trade and Industry Standard IPA Standards How to make a safe website
+  * The criteria for selection of a company specialized in external security diagnosis shall be the company that conducts diagnosis by tools and manuals based on the following diagnostic criteria.
+    * Ministry of Economy, Trade and Industry Standard IPA Standards How to make a safe website
         https://www.ipa.go.jp/security/vuln/websecurity.html
 
 
@@ -319,8 +317,8 @@ In the integration test, we check the interfaces of the functions that are relat
 * Detailed design specification of each function is clear, there is no uncertain point
 * Unit test of all programs has been completed
 * If there is cooperation with other systems, you have to decide whether to perform the test in conjunction with the integration test
-   * When testing in cooperation with other systems, you should check the mutual communication beforehand
-   * If you do not test in cooperation with other systems, alternative stubs and drivers are provided
+  * When testing in cooperation with other systems, you should check the mutual communication beforehand
+  * If you do not test in cooperation with other systems, alternative stubs and drivers are provided
 
 ### 6.2 Test design, perspective
 
@@ -380,15 +378,15 @@ In the integration test, we check the interfaces of the functions that are relat
 * Establish the test　end criteria 
 * Obtain compliance with stakeholders on the content of analysis and design that you have created.
 * Items to decide below
-   * Stakeholders: XXX service, person in charge: YYY
-   * Selection method of target terminal: All terminals · About 80% of terminals with high share of usage · Only specified terminals, etc.
-   * Supported OS / Non-OS: Android
-   * Corresponding terminal / non-compliant terminal: Jr terminal, specialized terminal, unsupported
-   * Range of operation guaranteed:
-   * Browser type: Chrome 5X or higher, Safari, Webview
-   * Environment: STG can connect only wifi
-   * IP connection: Restricted
-   * Report on trouble discovery: backlog
+  * Stakeholders: XXX service, person in charge: YYY
+  * Selection method of target terminal: All terminals · About 80% of terminals with high share of usage · Only specified terminals, etc.
+  * Supported OS / Non-OS: Android
+  * Corresponding terminal / non-compliant terminal: Jr terminal, specialized terminal, unsupported
+  * Range of operation guaranteed:
+  * Browser type: Chrome 5X or higher, Safari, Webview
+  * Environment: STG can connect only wifi
+  * IP connection: Restricted
+  * Report on trouble discovery: backlog
 
 ### 7.3 Implementation and execution
 
