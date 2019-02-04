@@ -17,23 +17,22 @@ Since very useful information is stated, developers should always read them rega
 
 ## 2. Common precautions on programming
 - Is there any incomplete variable initialization and initialization timing.
-  > If the previous request content does not initialize the variable and deliver　that etc.
-
+  > If the previous request content does not initialize the variable and deliver　that etc.
 - Careful of functions that process one by one in loop processing
-  > Destination, subject, body, etc. in mail sending function
+  > Destination, subject, body, etc. in mail sending function
 - No hard coding that is environment dependent
-  > Items that are environment dependent are to be defined in config
+  > Items that are environment dependent are to be defined in config
 
 - Do not divert(re-use) data items and variables for purposes different from the original purpose
 - When doing a logged-in judgment of auID, don't judge by the existence of VTKT in cookie, confirm authentication to coDeisy by using the value of VTKT of cookie
 - Test code prepared with the source code as well
 - When repairing or deleting an existing logic, be careful of the degrease of parts other than this modified part
-  > When logic is complex and collateral by desk verification is difficult, it is necessary to include the normal case of the existing function as a test case
+  > When logic is complex and collateral by desk verification is difficult, it is necessary to include the normal case of the existing function as a test case
 
 - If the nest becomes deep, consider functionalization
 - Make the variable name as meaningful as possible, and do not use temporary variables with meaningless names as much as possible
 - Be careful of empty character determination processing
-  > In case of PHP, use empty etc.
+  > In case of PHP, use empty etc.
 
 - Do not use global variables as much as possible
 - Prepare a mechanism to prevent double execution
