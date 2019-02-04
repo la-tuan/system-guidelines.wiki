@@ -57,7 +57,7 @@ Back up the data necessary for system restoration and investigation at the time 
 * Research
     - Access log
     - Operation log
- * Other
+* Other
     - Documents, etc.
 * Determining the backup method depending on the characteristics of the data
     - Time: real time, or stationary (hour, day, week, etc.)
