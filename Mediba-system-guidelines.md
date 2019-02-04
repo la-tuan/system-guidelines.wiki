@@ -26,44 +26,44 @@ Please　observe each check item, review, approval.
 
 ### Functions Sharing
 
-- To ensure that functions and screens to be provided do not cause recognition discrepancies among related parties
+- To ensure that　there is no recognition discrepancies among related parties about functions and screens to be provided 
   - Write login availability, cache availability, URL, API endpoint etc
   - Identify the use of ads and measurement tags
-  - If there is a function to be provided only to a specific user
-- Make sure that the created document is properly updated so that leakage does not occur during repair
+  - Describe clearly if there is a function to be provided only to a specific user
+- Make sure that the created document is properly updated so that leakage does not occur during development
 
 ### Performance Requirements and Architecture
 
-- Response to be satisfied, assuming performance in advance
-- In principle, to make the mechanism to minimize DB access as much as possible (maximize use of cache & redundant configuration of cache)
-- Consider scalability considering future access increase and data volume increase (scale up, scale out)
-- Consider system configuration considering Disaster Recovery (disaster countermeasure)
-- Response when bursting, to consider preventive measures to not burst
-- DB should be divided according to service scale and specifications and consider the optimum configuration
-- Are you considering the architecture considering the case of closing the service
+- Assume in advance about response, performance to be satisfied
+- In principle, make the mechanism to minimize DB access as much as possible (maximize use of cache & redundant configuration of cache)
+- Investigate scalability in considering with future access increase and data volume increase (scale up, scale out)
+- Consider system configuration with Disaster Recovery (disaster countermeasure)
+- Consider measures when bursting, and preventive measures to not burst
+- DB should be divided according to service scale/specifications, and consider the optimum configuration
+- Investigate architecture in considering with the case of closing the service
 
-### Whether migration requirements are allowed
+### Migration requirements necessity
 
-- existence of migration data, necessity of creating a migration tool, system shutdown at the time of transition, presence / absence of data maintenance on design / development schedule / man hour, whether there are transition requirements to be taken into consideration at the time of switching To be confirmed
+- Confirm existence of migration data, necessity of creating a migration tool, system shutdown at the time of migration, necessity of data maintenance, design/development schedule, workload, attention points at the time of system switching
 
 ### Requirements for services to be handled
 
 Confirm requirements of service to be handled, clarify functions to be strengthened and establish review points
 - Whether personal information is handled
-- Whether handling of settlement · points
-- Non-functional requirement including SLA
+- Whether settlement · points is handled
+- Non-functional requirement including in SLA
 
 
 ### Source Code Management
 
 - Manage product assets in private repositories of github (under contract with Organization)
-- In principle, we will use GitHub Flow and git-flow, but we will optimize with the team according to PJ size and release cycle, etc. We clearly state in README what kind of flow it is going to have as a team common recognition
+- In principle, we will use GitHub Flow and git-flow, but we will optimize with the team according to PJ size and release cycle, etc. We clearly state in README what kind of flow to be used as a team common recognition
 
-# Points to be noted on a daily basis
+# Points to be noted as daily basis
 
 ### Strength of password
 
-- Systems that accept multifactor authentication such as tokens and public key certificates are actively used
+- Systems that accept multifactor authentication such as tokens and public key certificates should be actively used
 - Passwords are easy to remember even if they are made with "English word" + "symbol or number" + "system identifier"
 
 ### Application to use
@@ -73,14 +73,14 @@ Confirm requirements of service to be handled, clarify functions to be strengthe
 
 ### Other notes
 
-- Be careful when clicking the link in the mail, as much as possible when executing the attached file
-    - Read carefully the mail address of the person who has been sent
-    - Please be careful when it differs from the wording of the usual e-mail or job title
+- Be careful when clicking the link or executing the attached file in the mail 
+    - Read carefully the mail address of the sender
+    - Please be careful when e-mail content and subject differ from the wording of the usual e-mail
 - When you do business outside the office,
- - When bringing the terminal to the outside, use a terminal for taking out
- - Always have a terminal (carry a toilet as well)
- - Make it a screensaver with a password
- - When connecting to WiFi, use trustworthy vendors (charge is better)
+    When bringing the terminal to the outside, use a terminal specified for taking out
+    Always have a terminal (carry a toilet as well)
+    Make it a screensaver with a password
+    When connecting to WiFi, use trustworthy vendors (charge is better)
 
 # What to read before development
 
