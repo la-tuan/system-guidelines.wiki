@@ -48,7 +48,7 @@ Since very useful information is stated, developers should always read them rega
 - Create screen transitions that will agree to the privacy policy
 - Be sure to prepare an ID that can uniquely identify the user on the DB
 - Password uses one-way hash
- > Use Salt in calculating hash and implement it so that it has a different value even with the same password
+  > Use Salt in calculating hash and implement it so that it has a different value even with the same password
 - Hash function for password creation recommends * bcrypt *
 - For mechanical account creation and access by means of bots, etc., implement countermeasures such as CAPTCHA according to the characteristic of the service
 
@@ -57,7 +57,7 @@ Since very useful information is stated, developers should always read them rega
 
 #### 3.1.3 Login
 - It is recommended to implement countermeasures such as account locking in principle for multiple login attempts for the same ID (rough estimate 5 or more)
-  > Lock out for a certain period of time after locking, or incorporate password reissue processing depending on the importance of the system
+  > Lock out for a certain period of time after locking, or incorporate password reissue processing depending on the importance of the system
 
 ### 3.2 Treatment of information belonging to individuals
 - Geo data, face photographs require management equivalent to personal information
@@ -67,7 +67,7 @@ Since very useful information is stated, developers should always read them rega
 
 #### 3.3.1 Settlement
 - au service is to use "au simple settlement"(au kantan kessai) as a rule
-  > * Other settlement than "au kantan kessai" will be defined as necessary *
+  > * Other settlement than "au kantan kessai" will be defined as necessary *
 
 #### 3.3.2 Credit card
 - As a general rule mediba does not keep card number
@@ -77,9 +77,9 @@ Since very useful information is stated, developers should always read them rega
 
 #### 3.3.3 Security
 - Make it connectable to the commercial environment only from the security room
-  > Or, only those who are permitted to connect can connect with a specific terminal
+  > Or, only those who are permitted to connect can connect with a specific terminal
 - Only released with approval by the quality control department
-  > Get approval for all development-related reviews
+  > Get approval for all development-related reviews
 - Personal information and settlement information should be managed in a separate database from contents
 
 ### 3.4 Handling points
@@ -107,7 +107,7 @@ Since very useful information is stated, developers should always read them rega
 
 ### 3.7 Cache handling
 - Clarify the presence / absence of cache for all requests and grasp the scope of impact
-  > If you do not set cache-control, unintended behaviors may occur because it depends on the browser
+  > If you do not set cache-control, unintended behaviors may occur because it depends on the browser
 - Be sure to set expire
 - Clarify and design what cash is to be cached at which layer
 
