@@ -24,7 +24,7 @@ In this guideline, we describe contents what we want people involved in developi
 The quality management process is established with knowledge gained from past failure cases.
 Please　observe each check item, review, approval.
 
-### Functions　Sharing
+### Functions Sharing
 
 - To ensure that functions and screens to be provided do not cause recognition discrepancies among related parties
   - Write login availability, cache availability, URL, API endpoint etc
