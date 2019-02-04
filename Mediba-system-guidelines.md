@@ -1,15 +1,15 @@
-## How to walk this guideline
+## Background of this guideline
 
 These guidelines are summarized with reference to IPA, OWASP, KDDI requirements (security checklist) and mediba's quality checklist, and the contents of the guidelines are appropriate for developers to consider in application development.
 Please apply these guidelines referring to the elements necessary for system development related to the characteristics of the system.
 
 - Since development in mediba is in line with these guidelines, it is necessary to read them all.
-   - Confirm what is written and what kind of things to care
-   - Understand the knowledge gained from past cases at our company
-   - Understand what IPA, OWASP, or KDDI must comply with
+    - Confirm what is written and what kind of things to care
+    - Understand the knowledge gained from past cases at our company
+    - Understand what IPA, OWASP, or KDDI must comply with
 - Check within the team as a development policy such as new development, large scale renovation
-   - When handling with personal information and security related, it is necessary to follow the guidelines in principle
-   - Use it as a check item to ensure that there is no missing consideration before designing or before releasing
+    - When handling with personal information and security related, it is necessary to follow the guidelines in principle
+    - Use it as a check item to ensure that there is no missing consideration before designing or before releasing
 - As these guidelines update the contents as necessary, always check the contents of updates
 
 ## Introduction
