@@ -88,24 +88,23 @@ When using a client terminal for operation and maintenance work, it is managed f
 
 * Perform work only from terminals determined by maintenance requirements
 * Maintenance requirements of each system should be formulated through review by experts
-* The operation / maintenance section confirms that the terminal that is used satisfies the requirement
+* The operation / maintenance department confirm that using terminals satisfy the requirement
 * Managing information to ensure the safety of the terminal being used
- + To use terminals collectively
- + Do not install unnecessary software
- Implement anti-malware measures such as anti-virus software
- + Do not connect to the network except in the specified place · method
-
+    + To use terminals collectively
+    + Do not install unnecessary software
+    + Implement anti-malware measures such as anti-virus software
+    + Do not connect to the network except in the specified place · method
 
 ### 2.4. Media management
 In principle, connection of external media is prohibited.
-However, when necessary for business, be sure to obtain management with permission from the responsible person.
+However, when necessary for business, be sure to obtain permission from responsible management person.
 The media to be used is managed according to the following.
 
 * The media to be used should be centrally managed by the operation / maintenance department, and the use history should be recorded
 * Make sure that viruses etc. are not included before connection
 * Do not save data except during use
-* Store the medium in a lockable place
-* When discarding the medium, delete the data completely after deleting it
+* Keep the media in a lockable place
+* When discarding the media, delete the data completely in advance
 
 
 ### 2.5. LAN connection
@@ -114,17 +113,15 @@ Also consider the following points when considering system configuration / conne
 
 * It can not be connected for management from other than the specified place / method
 * It can not be connected for management except by the person in charge of operation / maintenance
-* Do not affect user communication due to heavy load of management connection or failure
+* Do not affect user communication due to heavy load or failure of management connection 
 
 
 ## 3. Responding to vulnerabilities
 ### 3.1. Vulnerability management
-Vulnerability information of OS and software making up the system, events that can pose a threat to other systems or elements thereof
-(Hereinafter referred to as "security incident") in the operation / maintenance department.
+Vulnerability information of OS and software making up the systems, events or elements that can pose a threat to systems( Hereinafter referred to as "security incident") are managed and processed by operation / maintenance department.
 
 #### 3.1.1. Security Incident Definition
-In this guideline, the following events including the occurrence of the damage and the "suspicious element" are included
-Define it as a security incident.
+In this guideline, a security incident is including the event that the following damage occurs and its "suspicious element".
 
 * Data destruction, tampering, spills (eavesdropping, illegal taking out of information, etc.)
 * Stealing computer resources (such as unauthorized use of the system)
@@ -132,9 +129,8 @@ Define it as a security incident.
 
 #### 3.1.2. Management of security incidents
 
-* Clarify the management system, response system and communication system for security incidents
-* For each structure, establish a system according to the incident detection status, when each
-  Prepare to be able to deal promptly in accordance with a predetermined correspondence system and communication system
+* Clarify the management system, processing system and communication system for security incidents
+* Regarding each structure, establish a system according to the situation of incident detection and prepare to deal promptly in accordance with a predetermined correspondence system and communication system respectively
  * Confirm the contents promptly about new vulnerability information and check the use / non-availability of vulnerability target and the application status of patch to each department
  * Judge it as an incident at the stage when a suspicion such as vulnerability attack is detected and promptly report and investigate
  * When an incident occurs in the user environment, promptly contact the operation / maintenance department and related departments
@@ -147,12 +143,12 @@ Define it as a security incident.
 - Chief judge
 - Action completion date
 
-#### 3.1.3. Server vulnerability addressed
+#### 3.1.3. Server vulnerability processing
 
 * In principle, taking into consideration the system impact, it will not always be updated
-* If patch application is necessary, conduct verification after sufficient verification
+* If patch applying is necessary, conduct it after sufficient verification
 
-#### 3.1.4. Client vulnerability address
+#### 3.1.4. Client vulnerability processing
 * Managing security patches applied by patch distribution server
 * Implement anti-malware measures such as antivirus software
 
@@ -161,31 +157,29 @@ In the maintenance work, if it is necessary to change to the system for the foll
 
 * If you need to add functionality to the service
 * If a vulnerability is found in the system
-* Others In the case that it is judged by the operation and maintenance department that the change is necessary for improving the service
+* In the case that is judged by the operation and maintenance department that the change is necessary for improving the service
 
 When doing the work, it will be implemented according to the risk based on the viewpoint below.
 * To clarify the work impact that occurs in advance
 * Arranging the dangerous points in the work flow
-* Prepare a back-off means when abnormality occurs
-* To perform the release work with multiple names of workers and confirmers
-* Acquiring and keeping work trail (work log, screen capture etc)
+* Prepare a failback means when abnormality occurs
+* To perform the release work with multiple of workers and confirmers
+* Acquiring and keeping work evidence (work log, screen capture etc)
 * Store the date and time of implementation, implementers, change history, results of implementation
 * Consider problems and work efficiency improvement after release
 
 
-### 3.3. Fault handling
-In the event of a failure, in principle, service restoration is given top priority and prompt response is made.
+### 3.3. Failure handling
+In the event of a failure, in principle, service restoration is given top priority and prompt response is required.
 In addition, in order to make prompt response possible, prepare for the following in advance.
 
-* Clarification of correspondence system and communication system
+* Clarify correspondence system and communication system
 * Understand the scope of impact for each failure point
 * Prepare recovery procedure for each failure point
-* Consider measures to prevent recurrence after disaster recovery
+* Consider measures to prevent recurrence after failure recovery
 
 ### 3.4. Outsourcing
-In consideration of work quality and operational efficiency, if outsourcing is deemed desirable,
-Consult with the information security committee on handling of information so that information leakage and unlawful acts do not occur,
-Do it after obtaining permission.
+If outsourcing is necessary, consult with the information security committee and obtain permission on handling of information so that information leakage and unlawful acts do not occur.
 
 #### 3.4.1. Clarification of outsourcing contents
 When consigning work, clarify the following, obtain consent from the company, and agree with the contractor.
