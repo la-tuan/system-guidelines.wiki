@@ -420,25 +420,25 @@ Plan the test content in considering with impact on the system caused by the fai
 Below is an example of the test contents.
 
 * Test for failure detection
-  * Hardware various threshold values
-  * Middleware, server various threshold values
+  * Hardware various threshold values
+  * Middleware, server various threshold values
 * Testing behavior when server fails
-  * KVS falls
-  * If the API server fails
-  * DB server fails
-  * Batch fell
-  * In case the opposing party fell
+  * KVS falls
+  * If the API server fails
+  * DB server fails
+  * Batch fell
+  * In case the opposing party fell
 * Testing behavior when server performance degrades
-  * When performance of KVS deteriorates
-  * When the performance of the API server deteriorates
-  * When the performance of the DB server deteriorates
-  * When performance of batch processing deteriorates
-  * When the performance of the opposing party deteriorates
+  * When performance of KVS deteriorates
+  * When the performance of the API server deteriorates
+  * When the performance of the DB server deteriorates
+  * When performance of batch processing deteriorates
+  * When the performance of the opposing party deteriorates
 * Confirmation point (assuming user behavior at restoration)
-  * Entire screen
-    * Error page
-    * Sorry Page
-    * Maintenance page
-  * Screen part (within frame, image, etc.)
-    * Error
-    * Filler
+  * Entire screen
+    * Error page
+    * Sorry Page
+    * Maintenance page
+  * Screen part (within frame, image, etc.)
+    * Error
+    * Filler
