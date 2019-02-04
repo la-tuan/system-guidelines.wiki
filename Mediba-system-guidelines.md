@@ -15,9 +15,10 @@ Please apply these guidelines referring to the elements necessary for system dev
 ## Introduction
 
 Our services play an importance roles on society, so providing systems that support these services with safe, high quality products is the responsibility of people involved in those systems.
-In this guideline, we describe contents what we want people involved in developing and operating our systems to understand and protect. Even outside the items mentioned here, everyone involved in the system should constantly touch various information, improve the skills and abilities, and maintain quality.
+In this guideline, we describe contents what we want people involved in developing and operating our systems to understand and protect. 
+Even outside the items mentioned here, everyone involved in the system should constantly touch various information, improve the skills and abilities, and maintain quality.
 
-## Matters to consider before developing
+## Considering points before developing
 
 ### Compliance with the quality control process
 
