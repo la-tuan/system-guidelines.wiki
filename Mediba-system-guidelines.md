@@ -28,9 +28,9 @@ Please　observe each check item, review, approval.
 ### Functions Sharing
 
 - To ensure that　there is no recognition discrepancies among related parties about functions and screens to be provided 
-  - Write login availability, cache availability, URL, API endpoint etc
-  - Identify the use of ads and measurement tags
-  - Describe clearly if there is a function to be provided only to a specific user
+    - Write login availability, cache availability, URL, API endpoint etc
+    - Identify the use of ads and measurement tags
+    - Describe clearly if there is a function to be provided only to a specific user
 - Make sure that the created document is properly updated so that leakage does not occur during development
 
 ### Performance Requirements and Architecture
@@ -75,8 +75,8 @@ Confirm requirements of service to be handled, clarify functions to be strengthe
 ### Other notes
 
 - Be careful when clicking the link or executing the attached file in the mail 
-    - Read carefully the mail address of the sender
-    - Please be careful when e-mail content and subject differ from the wording of the usual e-mail
+    - Read carefully the mail address of the sender
+    - Please be careful when e-mail content and subject differ from the wording of the usual e-mail
 - When you do business outside the office,
     When bringing the terminal to the outside, use a terminal specified for taking out
     Always have a terminal (carry a toilet as well)
